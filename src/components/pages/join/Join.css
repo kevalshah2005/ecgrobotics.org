@@ -1,35 +1,10 @@
+/* Join: page header on the shell edge, then the Fillout form at shell width.
+   Nothing inside the embed is styled. */
+
 .join-container {
-    max-width: 1200px;
-    width: 90%;
-    margin: 2rem auto;
-    padding: var(--font-lg);
-    border-radius: 10px;
-    text-align: center;
+    padding-bottom: var(--ecg-section);
 }
 
-.join-container > h1 {
-    font-size: var(--font-xl);
-    margin-bottom: var(--font-xs);
-    color: var(--main-text-color);
-}
-
-.join-container > p {
-    font-size: var(--font-base);
-    margin-bottom: var(--font-lg);
-    color: var(--main-text-color);
-}
-
-
-@media (max-width: 768px) {
-    .join-container {
-        padding: var(--font-base);
-    }
-
-    .join-container > h1 {
-        font-size: var(--font-lg);
-    }
-
-    .join-container > p {
-        font-size: var(--font-sm);
-    }
+.join-form {
+    width: 100%;
 }

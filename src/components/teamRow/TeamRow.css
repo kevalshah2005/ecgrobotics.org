@@ -1,0 +1,92 @@
+.team-roster {
+  list-style: none;
+  border-bottom: 1px solid var(--ecg-rule);
+}
+
+/* Plain wrapper: the stagger reveal in index.css animates this element,
+   so it must not get a transform or transition of its own. */
+.team-row-item {
+  border-top: 1px solid var(--ecg-rule);
+}
+
+/* Text sizes match the team cards these rows replace: 14.4px, 18px on wide screens.
+   The 5ch number column resolves against this font-size. */
+.team-row {
+  display: grid;
+  grid-template-columns: 60px 5ch 1fr auto;
+  align-items: center;
+  column-gap: var(--ecg-space-4);
+  padding: 0.75rem 0;
+  text-decoration: none;
+  color: var(--main-text-color);
+  font-size: var(--font-sm);
+  line-height: var(--ecg-lh-ui);
+}
+
+.team-row-logo {
+  display: block;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.team-row-number,
+.team-row-name,
+.team-row-arrow {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.team-row-number {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ecg-text-muted);
+  transition: color var(--ecg-dur-fast) var(--ecg-ease-out);
+}
+
+.team-row-name {
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.team-row-arrow {
+  opacity: 0.45;
+  transition:
+    opacity var(--ecg-dur-fast) var(--ecg-ease-out),
+    transform var(--ecg-dur-fast) var(--ecg-ease-out);
+}
+
+.team-row:hover .team-row-number,
+.team-row:focus-visible .team-row-number {
+  color: var(--team-accent, var(--orange));
+}
+
+.team-row:hover .team-row-arrow,
+.team-row:focus-visible .team-row-arrow {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+@media (min-width: 1501px) {
+  .team-row {
+    font-size: var(--font-base);
+  }
+}
+
+@media (max-width: 600px) {
+  .team-row {
+    grid-template-columns: 44px auto 1fr;
+    column-gap: var(--ecg-space-3);
+  }
+
+  .team-row-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .team-row-arrow {
+    display: none;
+  }
+}

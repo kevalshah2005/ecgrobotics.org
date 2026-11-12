@@ -1,41 +1,44 @@
-.blogs-main{
-    font-size: var(--font-xl);
-    text-align: center;
+/* Blog index. The page header comes from the shared .ecg-pagehead classes;
+   this file owns the timeline. Reminder: 1rem = 12px on this site. */
+
+.blogs-main {
     color: var(--main-text-color);
+    text-align: left;
+    padding-bottom: var(--ecg-space-5);
 }
-.blogs-main p{
-    font-size: 18px;
-     margin-bottom: 10px;
+
+/* the scroller below brings its own top padding (room for the card lift) */
+.blogs-main .ecg-pagehead {
+    margin-bottom: var(--ecg-space-4);
 }
-.blogs-main h1{
-    font-weight: bold;
-    font-size: 48px;
-     margin-bottom: 5px;
-}
-.blogs-text{
-    margin-left: 5%;
-    text-align: center;
-    width: 90%;
+
+.no-posts {
+    font-size: var(--ecg-text-body);
+    color: var(--ecg-text-muted);
 }
 
 /* ---------- Timeline ---------- */
 
+/* The one horizontal scroller on the site. It starts on the shell's left edge
+   (same formula the shell resolves to) and runs to the right edge of the window,
+   so cards slide off-screen instead of stopping at an invisible wall. */
 .timeline-scroll {
+    margin-left: max(var(--ecg-gutter), (100% - var(--ecg-shell-max)) / 2);
+    padding: 1rem 0;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 2rem 0 1rem;
-    margin: 0 2rem;
+    overscroll-behavior-x: contain;
     scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
 }
 
+/* the ring would be cut off at the window edge if it sat outside the box */
 .timeline-scroll:focus-visible {
-    outline: 2px solid var(--accent-text-color);
-    outline-offset: 4px;
+    outline-offset: -2px;
 }
 
 .timeline-track {
     position: relative;
-    margin: 0 auto;
+    margin: 0;
     padding-top: 0.75rem;
 }
 
@@ -51,6 +54,8 @@
 .timeline-item {
     grid-area: 1 / 1;
     align-self: end;
+    animation: ecg-rise var(--ecg-dur-reveal) var(--ecg-ease-out) backwards;
+    animation-delay: calc(600ms + var(--ecg-i, 0) * 100ms);
 }
 
 .timeline-card {
@@ -59,35 +64,49 @@
     text-align: left;
     text-decoration: none;
     color: var(--main-text-color);
-    background-color: rgba(22, 22, 22, 0.5);
-    border-radius: 5px;
-    box-shadow: 0 0 2px rgba(255, 255, 255, 1);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background-color: var(--ecg-surface);
+    border: 1px solid var(--ecg-rule);
+    border-radius: var(--ecg-radius);
+    transition:
+        transform 180ms var(--ecg-ease-out),
+        border-color 180ms ease;
 }
 
 .timeline-card:hover,
 .timeline-card:focus-visible {
-    transform: translateY(-6px);
-    box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
-    outline: none;
+    transform: translateY(-3px);
+    border-color: var(--orange);
 }
 
 .timeline-card-meta {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
     gap: 0.5rem;
 }
 
 .timeline-card-meta > span,
 .timeline-card-meta > time {
-    font-size: 14px;
+    font-size: var(--ecg-text-meta);
+    font-weight: 600;
+    line-height: var(--ecg-lh-ui);
+    font-variant-numeric: tabular-nums;
+    color: var(--ecg-text-soft);
+}
+
+.timeline-card-meta > time {
+    font-weight: 500;
+    color: var(--ecg-text-muted);
+    white-space: nowrap;
 }
 
 .timeline-card-title {
     margin: 4px 0 8px;
-    font-size: 20px;
-    font-weight: bold;
-    text-align: center;
+    font-size: 1.3333rem; /* 16px */
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: left;
+    text-wrap: balance;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -99,35 +118,57 @@
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: 5px;
+    border-radius: 2px;
 }
 
-.timeline-card-img:hover {
-    transform: none;
-}
-
-.blogs-main .timeline-card-description {
+.timeline-card-description {
     margin: 8px 0 0;
-    font-size: 14px;
-    text-align: center;
+    font-size: 1.1rem; /* 13.2px */
+    line-height: 1.45;
+    text-align: left;
+    color: var(--ecg-text-soft);
 }
 
-/* Lines joining each card to its date */
+/* Lines joining each card to its date. Each one grows out of its dot on the axis
+   towards its card; BlogTimeline.jsx sets that dot as the transform origin. */
 .timeline-stems {
     display: block;
 }
 
-.timeline-stems line {
-    stroke: rgba(255, 255, 255, 0.45);
+.timeline-stem {
+    stroke: var(--main-text-color);
     stroke-width: 1.5;
+    opacity: 0.32;
+    animation: timeline-stem-grow 400ms var(--ecg-ease-out) backwards;
+    animation-delay: calc(650ms + var(--ecg-i, 0) * 100ms);
+    transition: opacity 180ms ease;
 }
 
+@keyframes timeline-stem-grow {
+    from { transform: scale(0); }
+}
+
+/* The border keeps the tick geometry; the visible line is the pseudo-element,
+   which draws from Today towards the past when the page opens. */
 .timeline-axis {
     position: relative;
     height: 56px;
-    border-top: 2px solid var(--main-text-color);
+    border-top: 2px solid transparent;
 }
 
+.timeline-axis::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--ecg-rule-strong);
+    transform-origin: left center;
+    animation: ecg-rule-draw 800ms var(--ecg-ease-inout) 250ms backwards;
+}
+
+/* Opacity only: scaling a tick would scale its label too */
 .timeline-tick {
     position: absolute;
     top: -9px;
@@ -135,15 +176,34 @@
     height: 16px;
     margin-left: -1px;
     background-color: var(--main-text-color);
+    animation: ecg-fade 300ms ease-out backwards;
+    animation-delay: calc(500ms + var(--ecg-i, 0) * 100ms);
 }
 
+.timeline-tick-today {
+    animation-delay: 300ms;
+}
+
+/* A post's date: a zero-size anchor on the line, the dot itself is ::before
+   so it can react to its card without moving the label. */
 .timeline-dot {
-    top: -7px;
-    width: 12px;
-    height: 12px;
-    margin-left: -6px;
+    top: -1px;
+    width: 0;
+    height: 0;
+    margin-left: 0;
+    background-color: transparent;
+}
+
+.timeline-dot::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background-color: var(--accent-text-color);
+    transition: transform 180ms var(--ecg-ease-out);
 }
 
 .timeline-label {
@@ -152,13 +212,37 @@
     left: 50%;
     transform: translateX(-50%);
     white-space: nowrap;
-    font-size: 14px;
+    font-size: var(--ecg-text-meta);
+    font-weight: 500;
     line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
     color: var(--main-text-color);
+    opacity: 0.64;
+    transition: opacity 180ms ease;
+}
+
+.timeline-dot .timeline-label {
+    top: 12px;
 }
 
 .timeline-tick-today .timeline-label {
+    font-weight: 600;
     color: var(--accent-text-color);
+    opacity: 1;
+}
+
+/* Hovering or focusing a card lights up its own connector and date */
+.timeline-stem.is-active {
+    opacity: 1;
+}
+
+.timeline-dot.is-active::before {
+    transform: scale(1.3);
+}
+
+.timeline-dot.is-active .timeline-label {
+    opacity: 1;
 }
 
 /* Marks the part of the line that is drawn shorter than real time */
@@ -169,19 +253,31 @@
     height: 16px;
     margin-left: -7px;
     background-color: var(--main-bg-color);
-    border-left: 2px solid var(--main-text-color);
-    border-right: 2px solid var(--main-text-color);
+    border-left: 2px solid var(--ecg-text-muted);
+    border-right: 2px solid var(--ecg-text-muted);
     transform: skewX(-20deg);
-}
-
-@media (max-width: 767px) {
-    .timeline-scroll {
-        margin: 0 1rem;
-    }
+    animation: ecg-fade 300ms ease-out 350ms backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .timeline-card {
+    .timeline-item,
+    .timeline-stem,
+    .timeline-tick,
+    .timeline-break,
+    .timeline-axis::before {
+        animation: none;
+    }
+
+    .timeline-card,
+    .timeline-stem,
+    .timeline-dot::before,
+    .timeline-label {
         transition: none;
+    }
+
+    .timeline-card:hover,
+    .timeline-card:focus-visible,
+    .timeline-dot.is-active::before {
+        transform: none;
     }
 }

@@ -1,20 +1,93 @@
-.teams-container > h1 {
-    font-size: var(--font-xl);
-    text-align: center;
-    color: var(--main-text-color);
+/* Teams page: one continuous team sheet.
+   The rows themselves (logo, number, name, arrow) come from src/components/teamRow.
+   Shared classes (ecg-shell, ecg-pagehead, ecg-section, ecg-rule) live in src/index.css,
+   which loads AFTER this file, so every override here starts with ".teams-container"
+   to win. Remember 1rem = 12px on this site. */
+
+.teams-container {
+    margin-bottom: var(--ecg-section);
 }
 
-@media screen and (max-width: 768px) {
-    .teams-container > h1 {
-        max-width: 90%;
-        margin: 0 auto;
+/* The line under the page title is also the top line of the sheet */
+.teams-container .ecg-pagehead {
+    margin-bottom: 0;
+}
+
+/* Closing line under the last row */
+.teams-sheet {
+    border-bottom: 1px solid var(--ecg-rule);
+}
+
+/* Program blocks follow each other with no gap; a full-width line separates them */
+.teams-container .teams-section {
+    margin-top: 0;
+    padding-top: var(--ecg-space-4);
+}
+
+.teams-container .teams-section > .ecg-section-title {
+    margin-bottom: var(--ecg-space-2);
+}
+
+/* The sheet draws its own top and bottom lines, so the list does not need a second one */
+.teams-container .team-roster {
+    border-bottom: 0;
+}
+
+/* ---------- Reveal order ----------
+   Each program block is a data-aos="ecg-stagger" parent (see index.css): its heading and
+   its rows rise one after another. The numbers below only set the order, top to bottom:
+   title first, then FTC heading, the four FTC rows, FRC heading, FRC row. */
+
+/* The list is a container, not something to animate: its rows do the moving */
+.teams-container .teams-section > .team-roster {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    --ecg-i: 0;
+}
+
+.teams-container .teams-section > .ecg-section-title {
+    --ecg-i: 1;
+}
+
+.teams-container .team-row-item {
+    transition-delay: calc((var(--ecg-i, 0) + 2) * var(--ecg-stagger));
+}
+
+.teams-container .teams-section--frc > .ecg-section-title {
+    --ecg-i: 5;
+}
+
+.teams-container .teams-section--frc > .team-roster {
+    --ecg-i: 4; /* its single row inherits this, so it follows the fourth FTC row */
+}
+
+/* ---------- Wide screens: program name on the left, rows on the right ---------- */
+@media (min-width: 1024px) {
+    .teams-container .teams-section {
+        padding-top: 0;
+    }
+
+    /* The first row sits directly under the full-width line */
+    .teams-container .team-row-item:first-child {
+        border-top: 0;
+    }
+
+    /* Push the heading down so its first line is level with the middle of the first row
+       (row padding 0.75rem + half of the 60px logo, minus half of the heading's line) */
+    .teams-container .teams-section > .ecg-section-title {
+        margin-bottom: 0;
+        padding-top: calc(0.75rem + 30px - 0.54em);
+        padding-bottom: 0.75rem;
     }
 }
 
-@media screen and (max-width: 480px) {
-    .teams-container > h1 {
-        font-size: var(--font-lg);
-        max-width: 90%;
-        margin: 0 auto;
+/* ---------- Phones ----------
+   The shared row lets the number column shrink to fit each number, which leaves the team
+   names starting at five different places. Here the column keeps one width (five digits,
+   for 10195) so the numbers line up on the right and every name starts on the same line. */
+@media (max-width: 600px) {
+    .teams-container .team-row {
+        grid-template-columns: 44px 5ch 1fr;
     }
 }

@@ -1,13 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
+/* ==========================================================================
+   ECG Robotics — shared foundation
+   Fonts are loaded from index.html (Big Shoulders Display + Libre Franklin).
 
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Inter', 'Monsterrat', Arial, sans-serif;
-  font-size: 12px;
-}
+   Read before editing:
+   - The "*" rule below sets font-size: 12px on EVERY element, <html> included,
+     so 1rem = 12px and any new element renders at 12px until it is sized.
+     Do not change that value; pages depend on it.
+   - This file loads after every component stylesheet.
+   - Every token added here is prefixed --ecg- (TeamPage6183.css owns unprefixed
+     names such as --surface, --border, --text, --radius, --font-display).
+   ========================================================================== */
 
 :root {
   /* Color Scheme */
@@ -28,35 +30,191 @@
   --border-color: var(--white);
   --link-color: var(--light-blue);
 
-  /* Font Sizes */
-  --font-2xs: 0.6rem;
-  --font-xs: 0.85rem;
-  --font-sm: 1.2rem;
-  --font-base: 1.5rem;
-  --font-lg: 2rem;
+  /* Families */
+  --ecg-font-display: 'Big Shoulders Display', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --ecg-font-body: 'Libre Franklin', 'Franklin Gothic Medium', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Legacy scale: same names, only the top two trimmed. 1rem = 12px. */
+  --font-2xs: 0.6rem;   /* 7.2px  unchanged */
+  --font-xs: 0.85rem;   /* 10.2px unchanged (also used as spacing) */
+  --font-sm: 1.2rem;    /* 14.4px unchanged */
+  --font-base: 1.5rem;  /* 18px   unchanged */
+  --font-lg: 2rem;      /* 24px   unchanged */
+  --font-xl: 2.75rem;   /* 33px   was 36 */
+  --font-2xl: 4.5rem;   /* 54px   was 60 */
+
+  /* Role scale */
+  --ecg-text-hero: 4.5rem;    /* 54px  hero title */
+  --ecg-text-h1: 3rem;        /* 36px  page titles */
+  --ecg-text-h2: 2.25rem;     /* 27px  section heads */
+  --ecg-text-h3: 1.625rem;    /* 19.5px sub-heads, body face 700 */
+  --ecg-text-body: 1.5rem;    /* 18px */
+  --ecg-text-small: 1.2rem;   /* 14.4px nav, buttons, labels */
+  --ecg-text-meta: 1.0833rem; /* 13px  dates, bylines, captions */
+
+  /* Line heights */
+  --ecg-lh-tight: 0.95;   /* hero */
+  --ecg-lh-heading: 1.08;
+  --ecg-lh-ui: 1.35;
+  --ecg-lh-body: 1.6;
+
+  /* Spacing (1rem = 12px) */
+  --ecg-space-1: 0.5rem;  /* 6px  */
+  --ecg-space-2: 1rem;    /* 12px */
+  --ecg-space-3: 1.5rem;  /* 18px */
+  --ecg-space-4: 2rem;    /* 24px */
+  --ecg-space-5: 3rem;    /* 36px */
+  --ecg-space-6: 4rem;    /* 48px */
+  --ecg-section: 6rem;    /* 72px between sections */
+
+  /* Widths (px on purpose: ch/em on a wrapper would resolve against 12px) */
+  --ecg-shell-max: 1200px;
+  --ecg-gutter: clamp(16px, 5vw, 64px);
+  --ecg-measure: 640px;        /* about 70 characters at 18px */
+  --ecg-measure-narrow: 520px; /* decks under titles */
+  --ecg-nav-h: 64px;
+
+  /* Flat colours */
+  --ecg-rule: rgba(255, 255, 255, 0.16);
+  --ecg-rule-strong: rgba(255, 255, 255, 0.32);
+  --ecg-text-soft: rgba(255, 255, 255, 0.82);
+  --ecg-text-muted: rgba(255, 255, 255, 0.64);
+  --ecg-surface: #111114;
+  --ecg-radius: 4px;
+
+  /* Motion */
+  --ecg-ease-out: cubic-bezier(0.22, 1, 0.36, 1);   /* same curve the sponsor tier panel uses */
+  --ecg-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --ecg-dur-fast: 160ms;
+  --ecg-dur-base: 240ms;
+  --ecg-dur-reveal: 550ms;
+  --ecg-dur-draw: 700ms;
+  --ecg-stagger: 60ms;
+}
+
+/* Type switches at 960px because that is where the legacy sizes switch */
+@media (max-width: 960px) {
+  :root {
+    --ecg-text-hero: 3rem;     /* 36px */
+    --ecg-text-h1: 2rem;       /* 24px */
+    --ecg-text-h2: 1.75rem;    /* 21px */
+    --ecg-text-h3: 1.375rem;   /* 16.5px */
+    --ecg-text-body: 1.2rem;   /* 14.4px */
+    --ecg-section: 4rem;       /* 48px */
+  }
+}
+
+/* Team-owned pages keep the previous token values and their original face, Inter
+   (loaded in index.html). The "*" rule reads --ecg-font-body, so this reaches every
+   element inside <main> on those pages; rules that name their own face still win. */
+.ecg-page--bespoke {
   --font-xl: 3rem;
   --font-2xl: 5rem;
+  --ecg-font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--ecg-font-body);
+  font-size: 12px;
 }
 
 body {
   background: var(--main-bg-color);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--orange);
+  color: var(--black);
+}
+
+/* Footer rests at the bottom of the window on short pages. <main> stays
+   unpositioned and untransformed (fixed/absolute page backgrounds rely on it). */
+#root {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ecg-page {
+  flex: 1 0 auto;
+}
+
+/* Standard pages + chrome: display face on h1/h2. Everything is wrapped in
+   :where() so the rule stays at element specificity and any class rule wins.
+   The :not() list is the set of h1/h2 that are really small labels; they keep
+   the body face and their own line-height. */
+:where(.ecg-page--std, .footer-container, .navbar) :is(h1, h2):where(:not(
+    .cards-item-title,
+    .cards-item-number,
+    .landing-tagline,
+    .about-us-header-container > h2,
+    .sponsors-header-text > h2,
+    .footer-join-section > h2,
+    .timeline-card-title)) {
+  font-family: var(--ecg-font-display);
+  font-weight: 700;
+  line-height: var(--ecg-lh-heading);
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+/* children of headings would otherwise get the body face back from the * rule */
+:where(.ecg-page--std, .footer-container, .navbar) :is(h1, h2) :where(*) {
+  font-family: inherit;
+}
+
+:where(.ecg-page--std, .footer-container) :is(p, li, dt, dd, address, figcaption) {
+  line-height: var(--ecg-lh-body);
+}
+
+:where(.ecg-page--std) p {
+  text-wrap: pretty;
 }
 
 /* links */
 a {
   color: var(--link-color);
   font-size: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* Links inside sentences: quiet underline that firms up on hover */
+:where(.ecg-page--std, .footer-container) :is(p, li, dd, address, figcaption) a {
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color var(--ecg-dur-fast) ease;
+}
+
+:where(.ecg-page--std, .footer-container) :is(p, li, dd, address, figcaption) a:hover {
+  text-decoration-color: currentColor;
 }
 
 b {
   font-size: inherit;
 }
 
-img {
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* The old "every image bounces to 115% on hover" now applies to the team-owned
+   pages only, exactly as before. */
+:where(.ecg-page--bespoke) img {
   transition: transform 0.5s cubic-bezier(0.87, -1.38, 0.03, 1.54);
 }
 
-img:hover {
+:where(.ecg-page--bespoke) img:hover {
   transform: scale(1.15);
 }
 
@@ -68,4 +226,291 @@ img:hover {
 .btn img {
   width: 20px;
   margin-left: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   Layout
+   -------------------------------------------------------------------------- */
+
+/* One shell, one left edge. Never nest a second horizontal indent inside it. */
+.ecg-shell {
+  width: min(var(--ecg-shell-max), 100% - 2 * var(--ecg-gutter));
+  margin-inline: auto;
+}
+
+/* Plain page header: title, optional deck, hairline that draws in on load */
+.ecg-pagehead {
+  position: relative;
+  padding: var(--ecg-space-5) 0 var(--ecg-space-4);
+  margin-bottom: var(--ecg-space-5);
+  text-align: left;
+  color: var(--main-text-color);
+}
+
+.ecg-pagehead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--ecg-rule);
+  transform-origin: left center;
+  animation: ecg-rule-draw var(--ecg-dur-draw) var(--ecg-ease-inout) 200ms backwards;
+}
+
+.ecg-pagehead-title {
+  font-size: var(--ecg-text-h1);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ecg-pagehead-deck {
+  font-size: var(--ecg-text-body);
+  color: var(--ecg-text-soft);
+  max-width: var(--ecg-measure-narrow);
+  margin-top: var(--ecg-space-2);
+}
+
+/* Sections: hairline + space, no boxes */
+.ecg-section {
+  margin-top: var(--ecg-section);
+  color: var(--main-text-color);
+  text-align: left;
+}
+
+.ecg-section-title {
+  font-size: var(--ecg-text-h2);
+  margin-bottom: var(--ecg-space-3);
+}
+
+.ecg-prose > p {
+  font-size: var(--ecg-text-body);
+  color: var(--ecg-text-soft);
+  max-width: var(--ecg-measure);
+}
+
+.ecg-prose > p + p {
+  margin-top: 0.9em;
+}
+
+.ecg-prose > p.ecg-lead {
+  color: var(--main-text-color);
+}
+
+/* Hanging head: heading in the left column, text in the right */
+@media (min-width: 1024px) {
+  .ecg-section--hang {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--ecg-space-5);
+    align-items: start;
+  }
+
+  .ecg-section--hang > .ecg-section-title {
+    margin-bottom: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Motion
+   AOS is the single scroll trigger: it adds .aos-animate to any [data-aos]
+   element, including the ecg-* names it ships no CSS for.
+   -------------------------------------------------------------------------- */
+
+/* Rise: shorten AOS travel (its default is 100px) */
+body [data-aos="fade-up"] {
+  transform: translate3d(0, 16px, 0);
+}
+
+body [data-aos="fade-down"] {
+  transform: translate3d(0, -12px, 0);
+}
+
+/* Line-up: data-aos="ecg-stagger" on the parent, direct children follow one another */
+[data-aos="ecg-stagger"] > * {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity var(--ecg-dur-reveal) var(--ecg-ease-out),
+    transform var(--ecg-dur-reveal) var(--ecg-ease-out);
+  transition-delay: calc(var(--ecg-i, 0) * var(--ecg-stagger));
+}
+
+[data-aos="ecg-stagger"].aos-animate > * {
+  opacity: 1;
+  transform: none;
+}
+
+[data-aos="ecg-stagger"] > :nth-child(2) { --ecg-i: 1; }
+[data-aos="ecg-stagger"] > :nth-child(3) { --ecg-i: 2; }
+[data-aos="ecg-stagger"] > :nth-child(4) { --ecg-i: 3; }
+[data-aos="ecg-stagger"] > :nth-child(5) { --ecg-i: 4; }
+[data-aos="ecg-stagger"] > :nth-child(6) { --ecg-i: 5; }
+[data-aos="ecg-stagger"] > :nth-child(n+7) { --ecg-i: 6; }
+
+/* Rule draw: static hairline, or drawn left to right inside a [data-aos] element */
+.ecg-rule {
+  position: relative;
+  padding-top: var(--ecg-space-3);
+}
+
+.ecg-rule::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ecg-rule);
+  transform-origin: left center;
+}
+
+[data-aos] .ecg-rule::before,
+.ecg-rule[data-aos]::before {
+  transform: scaleX(0);
+  transition: transform var(--ecg-dur-draw) var(--ecg-ease-inout) 120ms;
+}
+
+[data-aos].aos-animate .ecg-rule::before,
+.ecg-rule[data-aos].aos-animate::before {
+  transform: scaleX(1);
+}
+
+/* Plate: photo wrapper wipes open while the image settles */
+[data-aos="ecg-plate"] {
+  overflow: hidden;
+  border-radius: var(--ecg-radius);
+  clip-path: inset(0 0 100% 0);
+  transition-property: clip-path;
+}
+
+[data-aos="ecg-plate"].aos-animate {
+  clip-path: inset(0);
+}
+
+[data-aos="ecg-plate"] > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(1.05);
+  transition: transform 900ms var(--ecg-ease-out);
+}
+
+[data-aos="ecg-plate"].aos-animate > img {
+  transform: none;
+}
+
+/* Masthead (on mount). fill-mode is "backwards" only, so nothing lingers. */
+@keyframes ecg-rise      { from { opacity: 0; transform: translate3d(0, 14px, 0); } }
+@keyframes ecg-mask-up   { from { transform: translate3d(0, 105%, 0); } }
+@keyframes ecg-rule-draw { from { transform: scaleX(0); } }
+@keyframes ecg-fade      { from { opacity: 0; } }
+
+.ecg-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.08em 0.12em;
+  margin-block: -0.08em -0.12em;
+}
+
+.ecg-mask > span {
+  display: block;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  animation: ecg-mask-up 640ms var(--ecg-ease-out) backwards;
+}
+
+.ecg-enter {
+  animation: ecg-rise var(--ecg-dur-reveal) var(--ecg-ease-out) backwards;
+  animation-delay: calc(120ms + var(--ecg-i, 0) * 90ms);
+}
+
+/* Ink: underline for standalone single-line links */
+.ecg-ink {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.ecg-ink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.12em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--ecg-dur-base) var(--ecg-ease-out);
+}
+
+.ecg-ink:hover::after,
+.ecg-ink:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Page enter: opacity only, never transform (fixed/absolute children depend on it) */
+.ecg-page {
+  animation: ecg-fade 260ms ease-out;
+}
+
+/* Reduced motion: targeted, NOT a blanket animation kill (a blanket rule would
+   empty the gallery, whose images only enter the track through their animation). */
+@media (prefers-reduced-motion: reduce) {
+  [data-aos],
+  [data-aos="ecg-stagger"] > *,
+  [data-aos="ecg-plate"] > img {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .ecg-rule::before,
+  .ecg-pagehead::after {
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .ecg-page,
+  .ecg-enter,
+  .ecg-mask > span {
+    animation: none !important;
+  }
+
+  .ecg-ink::after,
+  .btn,
+  .btn img,
+  .nav-menu,
+  .nav-item,
+  .nav-links::after,
+  .team-row,
+  .team-row *,
+  .timeline-card,
+  :where(.ecg-page--std, .footer-container) a {
+    transition: none !important;
+  }
+
+  .timeline-item,
+  .timeline-stems,
+  .timeline-tick,
+  .timeline-axis::before,
+  .scroll-arrow,
+  .landing-motto-typing-effect {
+    animation: none !important;
+  }
+
+  video {
+    transition: none !important;
+  }
+
+  /* frozen strip: the images stay laid out where their delay puts them */
+  .slide-track img {
+    animation-play-state: paused !important;
+  }
 }

@@ -1,82 +1,89 @@
-import React, { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './Navbar.css'
+// Not rendered here; imported so Button.css keeps its early place in the stylesheet order
+import '../button/Button.css'
 import logo from '/assets/logo.webp'
-import { Link } from 'react-router-dom'
-import { Button } from '../button/Button.jsx'
+import { Link, NavLink } from 'react-router-dom'
+
+// Same breakpoint as the stylesheet
+const MOBILE_MAX = 960;
+
+const LINKS = [
+    { to: '/', label: 'Home', end: true },
+    { to: '/about', label: 'About Us' },
+    { to: '/sponsors', label: 'Sponsors' },
+    { to: '/teams', label: 'Our Teams' },
+    { to: '/blog', label: 'Blog' },
+    { to: '/contact', label: 'Contact' },
+    { to: '/join', label: 'Join' },
+];
 
 const Navbar = () => {
     const [click, setClick] = useState(false);
-    const [button, setButton] = useState(true);
     const [visible, setVisible] = useState(false);
 
     const handleClick = () => setClick(!click);
     const closeMobileMenu = () => setClick(false);
 
-    // Used for determining whether to display full navbar or use mobile menu
-    const showButton = () => {
-        if (window.innerWidth <= 960) {
-            setButton(false);
-        } else {
-            setButton(true);
-        }
-    }
+    useEffect(() => {
+        // Solid bar once the page has scrolled; transparent over the top of the page
+        const handleScroll = () => setVisible(window.scrollY !== 0);
 
-    const handleScroll = () => {
-        if (window.scrollY === 0) {
-            setVisible(false);
-        } else {
-            setVisible(true);
-        }
-    }
+        // The mobile menu only exists at narrow widths
+        const handleResize = () => {
+            if (window.innerWidth > MOBILE_MAX) {
+                setClick(false);
+            }
+        };
 
-    window.addEventListener('resize', showButton);
-    window.addEventListener('scroll', handleScroll);
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                setClick(false);
+            }
+        };
+
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        window.addEventListener('resize', handleResize);
+        window.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener('resize', handleResize);
+            window.removeEventListener('keydown', handleKeyDown);
+        };
+    }, []);
 
     return (
-        <nav className={`navbar ${visible ? 'visible' : 'hidden'}`}>
-            <Link to='/'>
+        <nav className={`navbar ${visible ? 'visible' : 'hidden'} ${click ? 'menu-open' : ''}`}>
+            <Link to='/' className='navbar-logo' onClick={closeMobileMenu}>
                 <img src={logo} alt="Logo" className='logo' />
             </Link>
-            <div className='menu-icon' onClick={handleClick}>
-                <i className={click ? 'fas fa-times' : 'fas fa-bars'}/>
-            </div>
-            <ul className={click ? 'nav-menu active' : 'nav-menu'}>
-                <li className='nav-item'>
-                    <Link to='/' className='nav-links' onClick={closeMobileMenu}>
-                        Home
-                    </Link>
-                </li>
-                <li className='nav-item'>
-                    <Link to='/about' className='nav-links' onClick={closeMobileMenu}>
-                        About Us
-                    </Link>
-                </li>
-                <li className='nav-item'>
-                    <Link to='/sponsors' className='nav-links' onClick={closeMobileMenu}>
-                        Sponsors
-                    </Link>
-                </li>
-                <li className='nav-item'>
-                    <Link to='/teams' className='nav-links' onClick={closeMobileMenu}>
-                        Our Teams
-                    </Link>
-                </li>
-                 <li className='nav-item'>
-                    <Link to='/blog' className='nav-links' onClick={closeMobileMenu}>
-                        Blog
-                    </Link>
-                </li>
-                <li className='nav-item'>
-                    <Link to='/contact' className='nav-links' onClick={closeMobileMenu}>
-                        Contact
-                    </Link>
-                </li>
-                <li className='nav-item'>
-                    <Link to='/join' className='nav-links' onClick={closeMobileMenu}>
-                        Join
-                    </Link>
-                    
-                </li>
+            <button
+                type='button'
+                className='menu-icon'
+                onClick={handleClick}
+                aria-label={click ? 'Close menu' : 'Open menu'}
+                aria-expanded={click}
+                aria-controls='nav-menu'
+            >
+                <i className={click ? 'fas fa-times' : 'fas fa-bars'} aria-hidden='true' />
+            </button>
+            <ul id='nav-menu' className={click ? 'nav-menu active' : 'nav-menu'}>
+                {LINKS.map(({ to, label, end }) => (
+                    <li className='nav-item' key={to}>
+                        {/* Styled by aria-current, not NavLink's "active" class:
+                            .nav-menu.active already means "mobile menu open" */}
+                        <NavLink
+                            to={to}
+                            end={end}
+                            className={() => 'nav-links'}
+                            onClick={closeMobileMenu}
+                        >
+                            {label}
+                        </NavLink>
+                    </li>
+                ))}
             </ul>
         </nav>
     )

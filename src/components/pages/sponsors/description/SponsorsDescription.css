@@ -75,17 +75,20 @@
 
 .sponsors-header-text > h1 {
     font-size: var(--font-2xl);
-    margin-bottom: var(--font-lg);
+    /* .ecg-mask adds 0.12em of padding under the title; take it back off the gap */
+    margin-bottom: calc(var(--font-lg) - 0.12em);
 }
 
 .sponsors-header-text > h2 {
     font-size: var(--font-base);
+    line-height: 1.2;
     margin-top: 0.625rem; /* 10px */
     margin-bottom: var(--font-xs);
 }
 
 .sponsors-header-text > h3 {
-    font-size: 2.25rem; /* 36px */
+    font-size: 2.25rem; /* 27px: 1rem is 12px on this site */
+    line-height: 1.2;
     color: var(--accent-text-color);
 }
 
@@ -165,12 +168,17 @@
 
     .sponsors-header-text > h1 {
         font-size: var(--font-xl);
-        margin-bottom: 0.9375rem; /* 15px */
+        margin-bottom: calc(0.9375rem - 0.12em); /* 15px, less the mask padding */
     }
 
     .sponsors-header-text > h2,
     .sponsors-header-text > h3 {
         font-size: var(--font-sm);
+    }
+
+    /* the sentence wraps to several lines at this width */
+    .sponsors-header-text > h2 {
+        line-height: 1.3;
     }
 
     .sponsors-description-container > p {
@@ -320,6 +328,8 @@
     align-items: center;
     gap: 0.75rem;
     font-size: 1.35rem;
+    /* keeps each row at the emoji's height; the site-wide 1.6 for list items would grow it */
+    line-height: 1.3;
 }
 
 .sponsors-funds-emoji {
@@ -343,10 +353,13 @@
 .sponsors-cta-link {
     font-size: var(--font-sm);
     color: var(--main-text-color);
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    transition: color var(--ecg-dur-fast) ease, text-decoration-color var(--ecg-dur-fast) ease;
 }
 
 .sponsors-cta-link:hover {
     color: var(--accent-text-color);
+    text-decoration-color: currentColor;
 }
 
 .sponsors-intro-text > .sponsors-cta-note {
@@ -356,7 +369,13 @@
 }
 
 .sponsors-intro-photo {
+    position: relative;
     margin: 0;
+}
+
+/* The photo opens with the site's "plate" reveal; keep this page's rounder corner on it */
+.sponsors-intro-photo[data-aos="ecg-plate"] {
+    border-radius: 0.75rem;
 }
 
 .sponsors-intro-photo > img {
@@ -364,16 +383,27 @@
     width: 100%;
     height: auto;
     border-radius: 0.75rem;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
 }
 
-.sponsors-intro-photo > img:hover {
-    transform: none;
+/* Hairline ring around the photo. Drawn inside the figure because the reveal clips
+   anything outside it. */
+.sponsors-intro-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+    pointer-events: none;
 }
 
-/* Keeps the "See sponsorship tiers" jump clear of the fixed navbar */
+/* The intro lines up just after the header has come in */
+.sponsors-intro-text[data-aos="ecg-stagger"] > * {
+    transition-delay: calc(150ms + var(--ecg-i, 0) * var(--ecg-stagger));
+}
+
+/* Keeps the "See sponsorship tiers" jump clear of the sticky navbar (same offset the glide uses) */
 #sponsorship-tiers {
-    scroll-margin-top: 100px;
+    scroll-margin-top: calc(var(--ecg-nav-h) + 17px);
 }
 
 .strange-tier .sponsor-tier {
@@ -440,7 +470,7 @@
     flex-shrink: 0;
     width: 22px;
     height: 22px;
-    transition: transform 0.35s ease;
+    transition: transform 0.35s var(--ecg-ease-out);
 }
 
 .sponsor-tier.is-open .tier-chevron {
@@ -534,11 +564,17 @@
 
 .sponsorship-tiers .cards-item-title {
     font-size: var(--font-sm);
+    line-height: 1.2; /* same line box as before the font change, so card heights hold */
 }
 
 @media screen and (max-width: 1150px) {
+    /* Stays a wrapping row on phones too. The shared card stylesheet switches the list to a
+       column at 768px, which turned the 240px basis into a height and left the cards only as
+       wide as their name (a 53px-wide "GDT" card at 375px). */
     .sponsorship-tiers .cards-items {
+        flex-direction: row;
         flex-wrap: wrap;
+        align-items: stretch;
         gap: 1.5rem;
     }
 
@@ -549,7 +585,14 @@
 
 @media (prefers-reduced-motion: reduce) {
     .tier-panel,
-    .tier-chevron {
+    .tier-panel-inner,
+    .tier-chevron,
+    .tier-toggle {
         transition: none;
+    }
+
+    /* still glows, just stops pulsing */
+    .strange-tier {
+        animation: none;
     }
 }

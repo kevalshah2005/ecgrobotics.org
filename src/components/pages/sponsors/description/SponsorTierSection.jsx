@@ -86,10 +86,10 @@ function SponsorTierSection({ tier, title, description, sponsors, fallback, widt
 
       {
         sponsors.length > 0 ? (
-          <div className='cards' data-aos="fade-up" onMouseEnter={autoOpen}>
+          <div className='cards' onMouseEnter={autoOpen}>
             <div className="cards-container">
               <div className="cards-wrapper">
-                <ul className="cards-items">
+                <ul className="cards-items" data-aos="ecg-stagger">
                   {sponsors.map((sponsor, index) => (
                     <CardItem
                       key={sponsor.name + index}

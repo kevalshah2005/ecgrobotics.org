@@ -52,12 +52,10 @@ export default function Blog() {
   useEffect(() => {
     // <-- IMPORTANT: relative path because Blogs is a sibling folder of this file
     const modules = import.meta.glob('./Blogs/*/Post.jsx', { eager: true })
-    console.log('import.meta.glob result:', modules)
 
     const loaded = Object.entries(modules).map(([path, module]) => {
       // path example: '/src/components/pages/blog/Blogs/10195_091125_NightOwls.../Post.jsx'
       const folderName = path.split('/').slice(-2, -1)[0]
-      console.log('found module:', path, 'folderName:', folderName, 'postData:', module.postData)
 
       // prefer module.postData if present, otherwise parse folder name
       let postData = module.postData || {}
@@ -93,16 +91,20 @@ export default function Blog() {
 
   return (
     <div className="blogs-main">
-      <h1>Welcome to the ECG Robotics Blog!</h1>
-      <p className = "blogs-text">
-        This is where you can find blogs from ECG Robotics, FTC 731, 5795, 6183, 10195, and FRC 1533.
-      </p>
+      <div className="ecg-shell">
+        <header className="ecg-pagehead">
+          <h1 className="ecg-pagehead-title ecg-mask"><span>Welcome to the ECG Robotics Blog!</span></h1>
+          <p className="ecg-pagehead-deck blogs-text ecg-enter" style={{ '--ecg-i': 1 }}>
+            This is where you can find blogs from ECG Robotics, FTC 731, 5795, 6183, 10195, and FRC 1533.
+          </p>
+        </header>
 
-      {posts.length === 0 ? (
-        <p className="no-posts">No posts found</p>
-      ) : (
-        <BlogTimeline posts={posts} />
-      )}
+        {posts.length === 0 && <p className="no-posts">No posts found</p>}
+      </div>
+
+      {/* Outside the shell on purpose: the timeline starts on the shell's left edge
+          and runs to the right edge of the window (see .timeline-scroll). */}
+      {posts.length > 0 && <BlogTimeline posts={posts} />}
     </div>
   )
 }

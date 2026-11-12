@@ -1,8 +1,15 @@
 import { useState, useEffect } from "react";
 
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const TypingEffect = ({ text, speed = 100, delay = 0, className = "" }) => {
-  const [displayText, setDisplayText] = useState("");
-  const [index, setIndex] = useState(0);
+  // With reduced motion the full text is there from the first render: no typing
+  const [reducedMotion] = useState(prefersReducedMotion);
+  const [displayText, setDisplayText] = useState(reducedMotion ? text : "");
+  const [index, setIndex] = useState(reducedMotion ? text.length : 0);
   const [startTyping, setStartTyping] = useState(false);
   const [isTypingDone, setIsTypingDone] = useState(false);
 

@@ -99,6 +99,16 @@
     /* Centers content vertically */
 }
 
+/* These are h1 elements used as small labels: keep them in the body face,
+   out of the display-heading treatment in index.css */
+.cards-item-title,
+.cards-item-number {
+    font-family: var(--ecg-font-body);
+    letter-spacing: 0;
+    line-height: 1.3;
+    text-wrap: wrap;
+}
+
 .cards-item-title {
     color: var(--card-text-color, var(--main-text-color));
     font-size: var(--font-base);

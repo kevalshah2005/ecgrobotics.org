@@ -1,3 +1,4 @@
+/* This element rule is global on purpose: other pages' videos rely on it. Left as it was. */
 video {
   object-fit: cover;
   width: 100%;
@@ -20,38 +21,84 @@ video {
   z-index: -2;
 }
 
+/* The hero fills the first screen. Its text sits low on the video, on the same
+   left edge as the navbar logo and everything further down the page. */
 .landing-container {
   height: 100vh;
+  height: 100svh; /* phones: stay inside the visible screen so the low text is not cut off */
   width: 100%;
   position: absolute;
   top: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  text-align: center;
-  align-items: center;
-  object-fit: contain;
+  justify-content: flex-end;
+  align-items: stretch;
+  text-align: left;
+  padding-top: var(--ecg-nav-h); /* the text can never slide under the navbar */
+}
+
+/* Pin the video to the corner now that the container no longer centres its children */
+.video-background {
+  top: 0;
+  left: 0;
 }
 
 .landing-container.loaded video {
   filter: blur(0); /* Remove the blur once the page has loaded */
 }
 
+/* Same column as .ecg-shell */
+.landing-content {
+  width: min(var(--ecg-shell-max), 100% - 2 * var(--ecg-gutter));
+  margin-inline: auto;
+  padding-bottom: clamp(96px, 18vh, 168px);
+}
+
+/* Vertical gaps are set on the elements that follow the title:
+   .ecg-mask owns the title's own block margins. */
 .landing-title {
   color: var(--main-text-color);
-  font-size: var(--font-2xl);
+  font-size: var(--ecg-text-hero);
+  font-weight: 800;
+  line-height: var(--ecg-lh-tight);
 }
 
 .landing-tagline {
-  margin-bottom: 1rem;
+  margin-top: 0.75rem;
+  max-width: 30ch;
   color: var(--main-text-color);
-  font-size: var(--font-base);
-  /* border-right: 3px solid var(--main-text-color);
-  animation: blinkCursor 0.8s steps(2, start) infinite; */
+  font-size: var(--ecg-text-body);
+  font-weight: 500;
+  line-height: var(--ecg-lh-ui);
+  text-wrap: balance;
+}
+
+/* The motto sits under a hairline that draws across the column on load.
+   min-height holds the line open so nothing jumps when the typing starts. */
+.landing-motto {
+  position: relative;
+  max-width: var(--ecg-measure-narrow); /* the rule spans the text block, not the whole screen */
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  min-height: calc(1.25rem + 1.6em);
+  color: var(--main-text-color);
+  font-size: var(--font-sm);
+  line-height: 1.6;
+}
+
+.landing-motto::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ecg-rule-strong);
+  transform-origin: left center;
+  animation: ecg-rule-draw var(--ecg-dur-draw) var(--ecg-ease-inout) 300ms backwards;
 }
 
 .landing-motto-typing-effect {
-  margin-top: 1rem;
   color: var(--main-text-color);
   font-size: var(--font-sm);
   border-right: 3px solid var(--main-text-color);
@@ -70,40 +117,24 @@ video {
 }
 
 .landing-btns {
-  margin-top: 2rem;
-  display: flex; /* Flex container for centering */
-  justify-content: center; /* Center horizontally */
-  align-items: center; /* Center vertically (if needed) */
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1rem;
 }
 
 .landing-btns .btn {
-  margin: 1.5rem;
-}
-
-@media screen and (max-width: 960px) {
-  .landing-title {
-    font-size: var(--font-xl);
-    margin-top: -150px;
-  }
+  margin: 0;
 }
 
 @media screen and (max-width: 768px) {
-  .landing-title {
-    margin-top: -100px;
-  }
-
-  .landing-tagline {
-    font-size: var(--font-sm);
-    max-width: 90%;
-    margin: 1rem auto;
-  }
-
   .landing-motto-typing-effect {
     border-right: none; /* Remove the blinking cursor on small screens */
-    max-width: 90%;
-    margin-top: 2rem;
   }
 
+  /* These two rules are global on purpose (every Button on the site): left as they were */
   .btn-mobile {
     display: block;
     text-decoration: none;
@@ -115,10 +146,17 @@ video {
 
   .landing-btns .btn {
     width: auto; /* Remove 100% width */
-    max-width: 90%; /* Limit the width to 90% on smaller screens */
   }
 }
 
+/* Very short screens (a phone held sideways): give the text more of the height */
+@media screen and (max-height: 520px) {
+  .landing-content {
+    padding-bottom: 60px;
+  }
+}
+
+/* Scroll cue: one quiet line at the foot of the hero, on the shell's left edge */
 .scroll-indicator.hide {
   opacity: 0;
   transform: translateY(20px);
@@ -128,7 +166,10 @@ video {
 .scroll-indicator {
   position: absolute;
   bottom: 2rem;
-  text-align: center;
+  left: max(var(--ecg-gutter), (100% - var(--ecg-shell-max)) / 2);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   color: var(--main-text-color);
   opacity: 0.8;
   z-index: 2;
@@ -137,14 +178,15 @@ video {
 
 .scroll-indicator span {
   display: block;
-  margin-bottom: 0.3rem;
   letter-spacing: 1px;
   font-size: var(--font-xs);
 }
 
+/* Three bounces once the cue has arrived, then it rests */
 .scroll-arrow {
   font-size: var(--font-base);
-  animation: bounce 2s infinite;
+  line-height: 1;
+  animation: bounce 2s ease-in-out 1.5s 3;
 }
 
 @keyframes bounce {
@@ -153,5 +195,21 @@ video {
   }
   50% {
     transform: translateY(8px);
+  }
+}
+
+/* Reduced motion: index.css already stills .ecg-mask, .ecg-enter, the scroll arrow,
+   the cursor blink and the video un-blur. These are the pieces owned by this file. */
+@media (prefers-reduced-motion: reduce) {
+  .landing-motto::before {
+    animation: none;
+  }
+
+  .scroll-indicator {
+    transition: opacity 0.2s ease;
+  }
+
+  .scroll-indicator.hide {
+    transform: none;
   }
 }

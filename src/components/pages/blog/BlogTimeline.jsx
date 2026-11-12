@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -56,19 +56,36 @@ function layoutTimeline(posts) {
   return { today, compressed, newestX, items, width }
 }
 
+// Entrance order for the staggered reveal; capped so late posts do not wait long.
+const stagger = (index) => ({ '--ecg-i': Math.min(index, 8) })
+
 export default function BlogTimeline({ posts }) {
   const layout = useMemo(() => layoutTimeline(posts), [posts])
+  // The post whose card is hovered or focused: its connector and date light up with it.
+  const [active, setActive] = useState(null)
   if (!layout) return null
 
   const { today, compressed, newestX, items, width } = layout
+  const activeClass = (post) => (post.folderName === active ? ' is-active' : '')
 
   return (
     <div className="timeline-scroll" tabIndex={0} aria-label="Blog posts, newest first">
       <div className="timeline-track" style={{ width }}>
         <ol className="timeline-cards">
-          {items.map(({ post, date, left }) => (
-            <li key={post.folderName} className="timeline-item" style={{ marginLeft: left, width: CARD_WIDTH }}>
-              <Link to={`/blog/${post.postData.path}`} className="timeline-card">
+          {items.map(({ post, date, left }, index) => (
+            <li
+              key={post.folderName}
+              className="timeline-item"
+              style={{ marginLeft: left, width: CARD_WIDTH, ...stagger(index) }}
+            >
+              <Link
+                to={`/blog/${post.postData.path}`}
+                className="timeline-card"
+                onMouseEnter={() => setActive(post.folderName)}
+                onMouseLeave={() => setActive(null)}
+                onFocus={() => setActive(post.folderName)}
+                onBlur={() => setActive(null)}
+              >
                 <div className="timeline-card-meta">
                   <span>{post.postData.author}</span>
                   <time dateTime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
@@ -87,9 +104,11 @@ export default function BlogTimeline({ posts }) {
 
         {/* Connectors from each card down to its date on the line */}
         <svg className="timeline-stems" width={width} height={STEM_HEIGHT} aria-hidden="true">
-          {items.map(({ post, left, dotX }) => (
+          {items.map(({ post, left, dotX }, index) => (
             <line
               key={post.folderName}
+              className={`timeline-stem${activeClass(post)}`}
+              style={{ ...stagger(index), transformOrigin: `${dotX}px ${STEM_HEIGHT}px` }}
               x1={left + CARD_WIDTH / 2}
               y1={0}
               x2={dotX}
@@ -107,8 +126,12 @@ export default function BlogTimeline({ posts }) {
             <span className="timeline-break" style={{ left: (START_X + newestX) / 2 }} />
           )}
 
-          {items.map(({ post, date, dotX }) => (
-            <span key={post.folderName} className="timeline-tick timeline-dot" style={{ left: dotX }}>
+          {items.map(({ post, date, dotX }, index) => (
+            <span
+              key={post.folderName}
+              className={`timeline-tick timeline-dot${activeClass(post)}`}
+              style={{ left: dotX, ...stagger(index) }}
+            >
               <span className="timeline-label">{formatDate(date)}</span>
             </span>
           ))}

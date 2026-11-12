@@ -1,157 +1,188 @@
-.logo {
-  width: 150px;
-}
-
+/* The class name .navbar is load-bearing: the sponsors page measures
+   document.querySelector('.navbar').offsetHeight. */
 .navbar {
-  height: auto;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
+  min-height: var(--ecg-nav-h);
+  /* Same left and right edge as .ecg-shell */
+  padding: 0 max(var(--ecg-gutter), (100% - var(--ecg-shell-max)) / 2);
   font-size: var(--font-base);
   position: sticky;
   top: 0;
   z-index: 999;
-  padding: 10px;
-
-  transition: all 0.5s;
+  border-bottom: 1px solid transparent;
+  transition: background-color 240ms ease, border-color 240ms ease;
 }
 
+/* At the very top of a page the bar sits clear over the content */
 .navbar.hidden {
   background: transparent;
-  border-bottom: transparent;
+  border-bottom: 1px solid transparent;
 }
 
-.navbar.visible {
+.navbar.visible,
+.navbar.menu-open {
   background: var(--main-bg-color);
-  border-bottom: grey 1px solid; /* consider changing to orange */
+  border-bottom: 1px solid var(--ecg-rule);
 }
-   
-.fa-typo3 {
-  margin-left: 0.5rem;
-  font-size: var(--font-lg);
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+/* 120px wide is 67.5px tall (16:9 file). The artwork has transparent padding
+   baked in, so the negative margins keep the row at 64px and put the artwork,
+   not the padding, on the shell edge. */
+.logo {
+  display: block;
+  width: 120px;
+  height: auto;
+  margin: -2px 0 -2px -6px;
 }
 
 .nav-menu {
-  display: grid;
-  grid-template-columns: repeat(7, auto);
-  grid-gap: 10px;
+  display: flex;
+  gap: 0.5rem;
   list-style: none;
-  text-align: center;
-  width: 60vw;
-  justify-content: end;
-  margin-right: 2rem;
+  width: auto;
+  margin: 0 -1rem 0 0; /* last link's text ends on the shell edge */
 }
 
 .nav-item {
-  height: 80px;
+  height: var(--ecg-nav-h);
   font-size: var(--font-sm);
 }
 
 .nav-links {
-  color: var(--main-text-color);
+  position: relative;
   display: flex;
   align-items: center;
-  text-decoration: none;
-  padding: 0.5rem 1rem;
   height: 100%;
+  padding: 0 1rem;
+  color: var(--main-text-color);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.nav-links:hover {
-  border-bottom: 4px solid var(--main-text-color);
-  transition: all 0.2s ease-out;
+/* Marker bar: draws from the left on hover, stays (in orange) on the current page */
+.nav-links::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 16px;
+  height: 2px;
+  background: var(--main-text-color);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ecg-ease-out);
 }
 
-.fa-bars {
-  color: var(--white);
-  font-size: var(--font-base);
+.nav-links:hover::after,
+.nav-links:focus-visible::after {
+  transform: scaleX(1);
 }
 
-.nav-links-mobile {
-  display: none;
+.nav-links[aria-current="page"]::after {
+  transform: scaleX(1);
+  background: var(--orange);
+}
+
+.nav-links:focus-visible {
+  outline-offset: -6px;
 }
 
 .menu-icon {
   display: none;
 }
 
+.menu-icon .fas {
+  color: var(--white);
+  font-size: var(--font-base);
+}
+
 @media screen and (max-width: 960px) {
-  .NavbarItems {
-    position: relative;
-  }
-
-  .nav-menu {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: calc(100svh - 80px) !important;
-    position: absolute;
-    top: 80px;
-    left: -100%;
-    opacity: 0;
-    transition: all 0.5s ease;
-  }
-
-  .nav-menu.active {
-    background: var(--main-bg-color);
-    left: 0;
-    opacity: 1;
-    transition: all 0.5s ease;
-    z-index: 1;
-  }
-
-  .nav-links {
-    text-align: center;
-    padding: 2rem;
-    width: 100%;
-    display: table;
-  }
-
-  .nav-links:hover {
-    background-color: #fff;
-    color: #242424;
-    border-radius: 0;
-  }
-
-  .navbar-logo {
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform: translate(25%, 50%);
-  }
-
   .menu-icon {
-    display: block;
-    position: absolute;
-    top: 0;
-    right: 0;
-    transform: translate(-100%, 60%);
-    font-size: var(--font-lg);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -13px; /* 44px target, icon still ends on the gutter */
+    background: none;
+    border: 0;
     cursor: pointer;
   }
 
-  .fa-times {
-    color: #fff;
-    font-size: var(--font-base);
+  /* Solid full-height sheet under the bar. visibility (not just opacity) keeps
+     the closed menu out of the tab order. */
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    height: calc(100vh - var(--ecg-nav-h));
+    height: calc(100svh - var(--ecg-nav-h));
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--main-bg-color);
+    border-top: 1px solid var(--ecg-rule);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, -8px, 0);
+    transition:
+      opacity 240ms ease,
+      transform 320ms var(--ecg-ease-out),
+      visibility 0s linear 240ms;
   }
 
-  .nav-links-mobile {
-    display: block;
-    text-align: center;
-    margin: 2rem auto;
-    border-radius: 4px;
-    width: 80%;
-    text-decoration: none;
-    font-size: var(--font-base);
-    background-color: transparent;
-    color: #fff;
-    padding: 14px 20px;
-    border: 1px solid #fff;
-    transition: all 0.3s ease-out;
+  .nav-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
   }
 
-  .nav-links-mobile:hover {
-    background: #fff;
-    color: #242424;
-    transition: 250ms;
+  .nav-item {
+    height: auto;
+    flex: none;
+    border-bottom: 1px solid var(--ecg-rule);
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+    transition: opacity 240ms ease, transform 320ms var(--ecg-ease-out);
+  }
+
+  .nav-menu.active .nav-item {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--ecg-i, 0) * 40ms);
+  }
+
+  .nav-item:nth-child(2) { --ecg-i: 1; }
+  .nav-item:nth-child(3) { --ecg-i: 2; }
+  .nav-item:nth-child(4) { --ecg-i: 3; }
+  .nav-item:nth-child(5) { --ecg-i: 4; }
+  .nav-item:nth-child(6) { --ecg-i: 5; }
+  .nav-item:nth-child(7) { --ecg-i: 6; }
+
+  .nav-links {
+    width: 100%;
+    padding: 1.5rem var(--ecg-gutter);
+    font-weight: 600;
+  }
+
+  .nav-links::after {
+    display: none;
+  }
+
+  .nav-links[aria-current="page"] {
+    color: var(--orange);
   }
 }

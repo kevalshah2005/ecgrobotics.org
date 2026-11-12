@@ -45,34 +45,54 @@ function AboutDescription() {
   return (
     <div>
       <div className="about-us-container">
+        {/* Photo band. The h1 and h2 stay direct children: index.css keeps
+            ".about-us-header-container > h2" in the body typeface by that selector. */}
         <div className="about-us-header-container">
-          <h1>About ECG Robotics</h1>
-          <h2>More about the club and its history</h2>
+          <h1 className="ecg-mask"><span>About ECG Robotics</span></h1>
+          <h2 className="ecg-enter" style={{ '--ecg-i': 1 }}>More about the club and its history</h2>
         </div>
-        <div className="about-us-description-container">
-          <Gallery 
-            images={galleryImagesLeft}
-            left={true}
-            width = {window.innerWidth * 0.3}
-            height = {window.innerWidth * 0.3 * 0.625}
-          />
-          <Gallery 
-            images={galleryImagesRight}
-            left={false}
-            width = {window.innerWidth * 0.3}
-            height = {window.innerWidth * 0.3 * 0.625}
-          />
 
-          <p data-aos="fade-up">ECG Robotics is a student-led club in Greensboro, NC made up of five FIRST Robotics teams, working together each season to not only build robots, but also share our love of robotics and STEM with kids and adults in our community.</p>
-          
-          <h1 data-aos="fade-up">What is FIRST?</h1>
-          <p data-aos="fade-up">FIRST (For Inspiration and Recognition of Science and Technology​) is a global non-profit organization that promotes science, technology, engineering, and math education through youth-oriented robotics competitions.</p>
-          <p data-aos="fade-up">ECG Robotics fields teams that compete in two FIRST programs: FIRST Tech Challenge (FTC) and FIRST Robotics Competition (FRC).</p>
-                  
-          <h1 data-aos="fade-up">Our History</h1>
-          <p data-aos="fade-up">ECG Robotics was formed in 2004 and started out with a single team – FRC Team 1533 Triple Strange. As the club grew, it added FTC Team 731 Wannabee Strange in 2007.</p>
-          <p data-aos="fade-up">Over the next decade, ECG Robotics continued to expand, adding additional FTC teams in 2011 (FTC 5795 Back to the Drawing Board), 2012 (FTC 6183 Thunderducks), and 2015 (FTC 10195 Night Owls). Together with their adult mentors, all five teams have worked to inspire students across Guilford County, build capable, award-winning robots, and spread a love of robotics and STEM throughout their community.</p>
-        
+        <div className="about-us-description-container ecg-shell">
+          <div className="about-us-gallery ecg-enter" style={{ '--ecg-i': 2 }}>
+            <Gallery 
+              images={galleryImagesLeft}
+              left={true}
+              width = {window.innerWidth * 0.3}
+              height = {window.innerWidth * 0.3 * 0.625}
+            />
+          </div>
+
+          {/* Opening paragraph: sits in the same text column as the sections below */}
+          <div className="about-us-intro ecg-prose" data-aos="fade-up">
+            <p className="ecg-lead">ECG Robotics is a student-led club in Greensboro, NC made up of five FIRST Robotics teams, working together each season to not only build robots, but also share our love of robotics and STEM with kids and adults in our community.</p>
+          </div>
+
+          {/* Heading hangs in the left column, text in the right (one column on small screens).
+              ecg-stagger: the rule draws, then the heading and the text rise one after the other. */}
+          <section className="ecg-section ecg-section--hang ecg-rule" data-aos="ecg-stagger">
+            <h2 className="ecg-section-title">What is FIRST?</h2>
+            <div className="ecg-prose">
+              <p>FIRST (For Inspiration and Recognition of Science and Technology​) is a global non-profit organization that promotes science, technology, engineering, and math education through youth-oriented robotics competitions.</p>
+              <p>ECG Robotics fields teams that compete in two FIRST programs: FIRST Tech Challenge (FTC) and FIRST Robotics Competition (FRC).</p>
+            </div>
+          </section>
+
+          <div className="about-us-gallery about-us-gallery--mid" data-aos="fade-up">
+            <Gallery 
+              images={galleryImagesRight}
+              left={false}
+              width = {window.innerWidth * 0.3}
+              height = {window.innerWidth * 0.3 * 0.625}
+            />
+          </div>
+
+          <section className="ecg-section ecg-section--hang ecg-rule" data-aos="ecg-stagger">
+            <h2 className="ecg-section-title">Our History</h2>
+            <div className="ecg-prose">
+              <p>ECG Robotics was formed in 2004 and started out with a single team – FRC Team 1533 Triple Strange. As the club grew, it added FTC Team 731 Wannabee Strange in 2007.</p>
+              <p>Over the next decade, ECG Robotics continued to expand, adding additional FTC teams in 2011 (FTC 5795 Back to the Drawing Board), 2012 (FTC 6183 Thunderducks), and 2015 (FTC 10195 Night Owls). Together with their adult mentors, all five teams have worked to inspire students across Guilford County, build capable, award-winning robots, and spread a love of robotics and STEM throughout their community.</p>
+            </div>
+          </section>
         </div>
       </div>
     </div>

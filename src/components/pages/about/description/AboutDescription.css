@@ -1,60 +1,111 @@
+/* About page.
+   Shared pieces (ecg-shell, ecg-section, ecg-prose, ecg-rule, ecg-mask, ecg-enter
+   and the data-aos reveals) live in src/index.css. That file loads AFTER this one,
+   so a rule here that overrides one of those classes needs the extra
+   ".about-us-container" in front to win. Remember 1rem = 12px on this site. */
+
 .about-us-container {
     position: relative;
     width: 100%;
-    flex-direction: column;
-    margin-bottom: 3.125rem; /* 50px */
+    margin-bottom: var(--ecg-section);
 }
 
-.about-us-description-container {
-    max-width: 1320px;
-    width: 80%;
-    display: flex;
-    flex-flow: column;
-    justify-content: center;
-    margin: auto;
-    text-align: left;
-}
+/* ---------- Photo band ---------- */
 
 .about-us-header-container {
+    position: relative;
+    isolation: isolate; /* keeps the two layers below behind the text, inside the band */
+    overflow: hidden;
+    padding: 4.5rem; /* 54px, was 75px */
+    text-align: center;
+}
+
+/* The club photo, on its own layer so it can settle into place when the page opens */
+.about-us-header-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
     background-image: url('../../../../assets/clubphoto.webp');
     background-size: cover;
     background-position: top 20% center;
-    box-shadow: inset 0 0 0 1000px rgba(9, 9, 11, 0.85);
-    padding: 6.25rem; /* 100px */
+    animation: about-us-photo-settle 1400ms var(--ecg-ease-out) backwards;
+}
+
+/* Flat dark layer over the photo so the title stays readable (same colour as before) */
+.about-us-header-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(9, 9, 11, 0.85);
+}
+
+@keyframes about-us-photo-settle {
+    from {
+        transform: scale(1.06);
+    }
 }
 
 .about-us-header-container > h1 {
-    text-align: center;
     font-size: var(--font-2xl);
+    font-weight: 800;
+    line-height: 1;
     color: var(--main-text-color);
-    margin-bottom: var(--font-lg);
 }
 
+/* The line under the title */
 .about-us-header-container > h2 {
-    text-align: center;
-    font-size: var(--font-lg);
-    color: var(--main-text-color);
-    margin-top: 0.9375rem; /* 15px */
+    font-size: var(--ecg-text-body);
+    font-weight: 400;
+    line-height: var(--ecg-lh-ui);
+    color: var(--ecg-text-soft);
+    margin-top: 1rem;
 }
 
-.about-us-description-container > h1 {
-    text-align: center;
-    font-size: var(--font-xl);
+/* ---------- Body ---------- */
+
+.about-us-description-container {
+    text-align: left;
     color: var(--main-text-color);
-    padding: var(--font-xs);
 }
 
-.about-us-description-container > h2 {
-    text-align: center;
-    font-size: var(--font-xl);
-    color: var(--main-text-color);
-    padding: var(--font-xs);
+/* Photo strips. Same footprint as before (they used to be 90% of an 80%-wide column). */
+.about-us-container .about-us-gallery {
+    margin-top: var(--ecg-space-5);
 }
 
-.about-us-description-container > p {
-    padding: var(--font-xs);
-    color: var(--main-text-color);
-    font-size: var(--font-base);
+.about-us-container .about-us-gallery--mid {
+    margin-top: var(--ecg-space-6);
+}
+
+.about-us-container .about-us-gallery .gallery {
+    width: min(100%, 70vw, 1188px);
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.about-us-container .about-us-intro {
+    margin-top: var(--ecg-space-5);
+}
+
+/* The section after the second photo strip sits a little closer to it */
+.about-us-container .about-us-gallery--mid + .ecg-section {
+    margin-top: var(--ecg-space-6);
+}
+
+/* Wide screens: the opening paragraph lines up with the text column of the sections below
+   (same two columns as .ecg-section--hang in index.css) */
+@media (min-width: 1024px) {
+    .about-us-container .about-us-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        column-gap: var(--ecg-space-5);
+    }
+
+    .about-us-container .about-us-intro > p {
+        grid-column: 2;
+    }
 }
 
 @media screen and (max-width: 960px) {
@@ -63,20 +114,12 @@
     }
 
     .about-us-header-container > h1 {
-        text-align: center;
         font-size: var(--font-xl);
     }
+}
 
-    .about-us-header-container > h2 {
-        text-align: center;
-        font-size: var(--font-base);
-    }
-
-    .about-us-description-container > h1 {
-        font-size: var(--font-lg);
-    }
-
-    .about-us-description-container > p {
-        font-size: var(--font-sm);
+@media (prefers-reduced-motion: reduce) {
+    .about-us-header-container::before {
+        animation: none;
     }
 }

@@ -196,14 +196,14 @@ function SponsorsDescription() {
     <div className="sponsors-container">
       <div className="sponsors-header-container">
         <div className="sponsors-header-text">
-          <h1>Sponsors</h1>
-          <h2>ECG Robotics is inspiring tomorrow’s engineers, programmers, designers, and thinkers.</h2>
-          <h3>But we can't do it without your help.</h3>
+          <h1 className="ecg-mask"><span>Sponsors</span></h1>
+          <h2 className="ecg-enter" style={{ '--ecg-i': 1 }}>ECG Robotics is inspiring tomorrow’s engineers, programmers, designers, and thinkers.</h2>
+          <h3 className="ecg-enter" style={{ '--ecg-i': 2 }}>But we can't do it without your help.</h3>
         </div>
       </div>
       <div className="sponsors-description-container">
         <section className="sponsors-intro">
-          <div className="sponsors-intro-text">
+          <div className="sponsors-intro-text" data-aos="ecg-stagger">
             <h2>Why sponsor ECG Robotics?</h2>
             <p>
               Thanks to our generous sponsors, our teams have inspired others while taking home state championship
@@ -236,7 +236,7 @@ function SponsorsDescription() {
             </p>
           </div>
 
-          <figure className="sponsors-intro-photo">
+          <figure className="sponsors-intro-photo" data-aos="ecg-plate" data-aos-duration="800" data-aos-delay="200">
             <img src={sponsorImage} alt="Robot with sponsor logos on it" />
           </figure>
         </section>

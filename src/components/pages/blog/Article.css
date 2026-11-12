@@ -1,55 +1,134 @@
-.Article-main{
-    color: white;
-    text-align: center;
-    font-size: 24px;
+/* Blog articles. Styles the markup the Article.mdx files produce:
+     div.Article-main > h1, p.Article-info, p.Article-body, img.Article-image, p.Article-caption
+   MDX wraps multi-line text in a second <p> inside each of those paragraphs, and
+   every element starts at 12px (global rule), so each text rule names both levels.
+   Reminder: 1rem = 12px on this site. */
+
+.Article-main {
+    width: min(680px, 100% - 2 * var(--ecg-gutter));
+    margin: var(--ecg-space-5) auto var(--ecg-section);
+    color: var(--main-text-color);
+    text-align: left;
 }
-.Article-main h1{
-    font-size: 48px;
-    margin-bottom: 10px;
+
+.Article-main h1 {
+    font-size: var(--ecg-text-h1);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 0.75rem;
+    animation: ecg-rise var(--ecg-dur-reveal) var(--ecg-ease-out) 120ms backwards;
 }
-.Article-info{
+
+/* Byline, with a hairline that draws in under it */
+.Article-info,
+.Article-info p {
+    font-size: var(--ecg-text-small);
     font-style: italic;
-    margin-bottom: 40px;
-    font-size: 18px;
+    line-height: var(--ecg-lh-body);
+    font-variant-numeric: tabular-nums;
+    color: var(--ecg-text-muted);
 }
-.Article-info p{
+
+.Article-info {
+    position: relative;
+    padding-bottom: 1.25rem;
+    margin-bottom: var(--ecg-space-4);
+    animation: ecg-rise var(--ecg-dur-reveal) var(--ecg-ease-out) 210ms backwards;
+}
+
+.Article-info::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background-color: var(--ecg-rule);
+    transform-origin: left center;
+    animation: ecg-rule-draw var(--ecg-dur-draw) var(--ecg-ease-inout) 300ms backwards;
+}
+
+/* Running text: 680px is about 65ch at this size */
+.Article-body,
+.Article-body p {
+    font-size: 1.5rem; /* 18px */
+    line-height: 1.7;
+    color: var(--ecg-text-soft);
+    overflow-wrap: break-word;
+}
+
+.Article-body {
+    margin-bottom: 1.1em;
+}
+
+/* the opening paragraph reads at full strength */
+.Article-info + .Article-body,
+.Article-info + .Article-body p {
+    color: var(--main-text-color);
+}
+
+.Article-info + .Article-body {
+    animation: ecg-rise var(--ecg-dur-reveal) var(--ecg-ease-out) 300ms backwards;
+}
+
+/* Photos sit on the text's left edge at their own proportions. The width cap
+   never lets one exceed the size it had before (60% of the window, 300px on
+   phones); the height cap stops portrait shots from filling the whole screen. */
+.Article-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, max(300px, 60vw));
+    max-height: 540px;
+    margin-top: 0.5rem;
+    border-radius: var(--ecg-radius);
+}
+
+.Article-caption,
+.Article-caption p {
+    font-size: 1.1rem; /* 13.2px */
     font-style: italic;
-    margin-bottom: 40px;
-    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ecg-text-muted);
 }
-.Article-body{
-    width: 90%;
-    margin-left: 5%;
-    font-size: 18px;
+
+.Article-caption {
+    max-width: min(100%, max(300px, 60vw), var(--ecg-measure-narrow));
+    margin: 0.6667rem 0 var(--ecg-space-4);
 }
-.Article-body p{
-    width: 90%;
-    margin-left: 5%;
-    font-size: 18px;
+
+@media (max-width: 600px) {
+    .Article-body,
+    .Article-body p {
+        font-size: 1.375rem; /* 16.5px */
+        line-height: 1.65;
+    }
 }
-.Article-image{
-    margin-top: 10px;
-      max-width: fit-content; /* Allows the div to shrink to its content's width */
-  margin-left: auto;
-  margin-right: auto;
-    min-width: 300px;
-    width: 60%;
-      overflow: hidden;    /* hides any part of the image that goes outside */
-    object-fit: cover;   /* keeps image filling container without distortion */
-  display: block;
+
+/* Photos ease in as they scroll into view. Progressive: browsers without
+   scroll-driven animations simply show the photo. */
+@keyframes article-image-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 16px, 0);
+    }
 }
-.Article-caption{
-    color: rgb(193, 193, 193);
-    font-size: 18px;
-    font-style: italic;
-    margin-bottom: 10px;
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .Article-image {
+            animation: article-image-in linear both;
+            animation-timeline: view();
+            animation-range: entry 0px entry 160px;
+        }
+    }
 }
-.Article-caption p{
-    color: rgb(193, 193, 193);
-    font-size: 18px;
-    font-style: italic;
-    margin-bottom: 10px;
-}
-.Article-image:hover{
-    transform: none;
+
+@media (prefers-reduced-motion: reduce) {
+    .Article-main h1,
+    .Article-info,
+    .Article-info::after,
+    .Article-info + .Article-body {
+        animation: none;
+    }
 }

@@ -39,10 +39,29 @@ function ScrollToTop() {
   return null;
 }
 
+// The five team pages are designed by their own teams and keep their own look
+const BESPOKE = /^\/(ftc(731|5795|6183|10195)|frc1533)\b/i;
+
+// Wraps the routed page. The key remounts it on navigation, which replays the
+// opacity-only page fade. Keep <main> unpositioned with no transform or filter:
+// the home hero and two team pages hang fixed/absolute backgrounds off the viewport.
+function Page({ children }) {
+  const { pathname } = useLocation();
+
+  return (
+    <main key={pathname} className={`ecg-page ${BESPOKE.test(pathname) ? 'ecg-page--bespoke' : 'ecg-page--std'}`}>
+      {children}
+    </main>
+  );
+}
+
 function App() {
-  // Initialize AOS
+  // Initialize AOS. It is the one scroll trigger for every reveal on the site,
+  // including the ecg-* names styled in index.css. Durations only exist in 50ms steps.
   useEffect(() => {
-    AOS.init({ duration: 1500, once: true });
+    AOS.init({ duration: 550, easing: 'ease-out-quart', offset: 60, once: true });
+    // Offsets shift when the web fonts swap in
+    document.fonts?.ready.then(() => AOS.refresh());
   }, []);
 
   return (
@@ -50,6 +69,7 @@ function App() {
       <Router>
         <ScrollToTop />
         <Navbar />
+        <Page>
         <Routes>
           <Route path='/' exact element={<Home />} />
           <Route path='/about' exact element={<About />} />
@@ -71,6 +91,7 @@ function App() {
         <Route path='/blog/Robot-In-Five-Weeks-Scrimmage' exact element={<Article3/>} />
 
         </Routes>
+        </Page>
         <Footer />
       </Router>
       <SpeedInsights />

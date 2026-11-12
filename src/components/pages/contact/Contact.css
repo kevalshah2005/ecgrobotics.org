@@ -1,61 +1,139 @@
+/* Contact: page header on the shell edge, then a two-part directory.
+   Left: general details. Right: team and leadership addresses as ruled rows.
+   1rem = 12px (see src/index.css), so every new element is sized explicitly. */
+
 .contact-container {
-  max-width: 80%;
-  margin: auto;
-  background: var(--main-bg-color);
+  padding-bottom: var(--ecg-section);
   color: var(--main-text-color);
-  padding: 2.5rem 2rem;
-  border-radius: 1.5rem;
-  box-shadow: 0 4px 32px 0 rgba(0,0,0,0.25);
+  text-align: left;
 }
 
-.contact-container h1 {
-  font-size: var(--font-2xl);
-  margin-bottom: 4rem;
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ecg-space-6);
+}
+
+/* --- shared label / value type ------------------------------------------- */
+
+.contact-grid dt {
+  font-size: var(--ecg-text-small); /* 14.4px (labels were 18px bold) */
+  font-weight: 600;
+  color: var(--ecg-text-muted);
+}
+
+.contact-grid dd {
+  min-width: 0;
+  font-size: 1.375rem; /* 16.5px (was 18px) */
   color: var(--main-text-color);
-  text-align: center;
 }
 
-.contact-container p {
-  font-size: var(--font-base);
-  margin-bottom: 1.5rem;
-  text-align: center;
-}
-
-.contacts-header u {
-  color: var(--main-text-color);
-  font-size: var(--font-lg);
-  margin-bottom: 2.5rem;
-}
-
-.contact-info {
-  margin-bottom: 2.5rem;
-  font-size: var(--font-sm);
-  text-align: center;
-}
-
-.contact-info a {
-  color: var(--link-color);
-  text-decoration: underline;
+.contact-grid address {
   font-size: inherit;
+  font-style: normal;
+}
+
+.contact-grid a {
+  max-width: 100%;
+  color: var(--link-color);
+  overflow-wrap: anywhere;
+}
+
+/* --- left: email, instagram, mailing address ----------------------------- */
+
+.contact-general {
+  --contact-wait: 150ms;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ecg-space-4);
+  align-content: start;
+}
+
+/* --- right: team + leadership rows --------------------------------------- */
+
+.contact-directory {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ecg-space-6);
+}
+
+.contact-group {
+  --contact-wait: 150ms;
+}
+
+.contacts-header {
+  font-size: 1.75rem; /* 21px (was 24px) */
+  margin-bottom: var(--ecg-space-2);
+  color: var(--main-text-color);
+}
+
+/* the drawn hairline from .ecg-rule sits directly on the first row */
+.contact-group > .contact-rows {
+  padding-top: 0;
+  border-bottom: 1px solid var(--ecg-rule);
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  column-gap: var(--ecg-space-4);
+  align-items: baseline;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--ecg-rule);
+}
+
+.contact-row:first-child {
+  border-top-color: transparent;
+}
+
+/* Line-up timing: let the page title start first, then the groups follow
+   one another. Only the delay is set here; the reveal itself (and its
+   reduced-motion switch) comes from [data-aos="ecg-stagger"] in index.css. */
+.contact-general > .contact-item,
+.contact-rows > .contact-row {
+  transition-delay: calc(var(--contact-wait, 0ms) + var(--ecg-i, 0) * var(--ecg-stagger));
+}
+
+/* --- breakpoints ---------------------------------------------------------- */
+
+@media (min-width: 1024px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+
+  /* everything is on screen at once here, so the groups cascade */
+  .contact-group {
+    --contact-wait: 250ms;
+  }
+
+  .contact-group + .contact-group {
+    --contact-wait: 400ms;
+  }
+}
+
+/* tablet: the three general details share one line above the directory */
+@media (min-width: 700px) and (max-width: 1023.98px) {
+  .contact-general {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    column-gap: var(--ecg-space-6);
+  }
 }
 
 @media (max-width: 700px) {
-  .contact-container {
-    padding: 1.5rem 0.5rem;
-  }
-  .contact-form {
-    padding: 1rem 0.5rem;
+  .contact-grid dd {
+    font-size: var(--font-sm); /* 14.4px, same as before */
   }
 
-  .contact-container h1 {
-    font-size: var(--font-xl);
+  .contacts-header {
+    font-size: 1.5rem; /* 18px, same as before */
   }
+}
 
-  .contact-container p {
-    font-size: var(--font-sm);
-  }
-
-  .contacts-header u {
-    font-size: var(--font-base);
+/* phone: label stacked above its address */
+@media (max-width: 600px) {
+  .contact-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    padding: 0.6rem 0;
   }
 }
