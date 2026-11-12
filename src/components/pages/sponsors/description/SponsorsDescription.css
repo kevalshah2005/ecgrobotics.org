@@ -23,17 +23,40 @@
     height: auto;
 }
 
+/* ---------- Header ---------- */
+
 .sponsors-header-container {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     width: 100%;
-    background-image: url('../../../../assets/clubphoto.webp');
-    background-size: cover;
-    background-position: top 20% center;
-    box-shadow: inset 0 0 0 1000px rgba(9, 9, 11, 0.85);
     display: flex;
     flex-flow: column;
     justify-content: center;
     align-items: center;
     padding: 6.25rem; /* 100px */
+}
+
+/* Team photo, blurred so it stops competing with the headline */
+.sponsors-header-container::before {
+    content: "";
+    position: absolute;
+    inset: -16px;
+    z-index: -2;
+    background-image: url('../../../../assets/clubphoto.webp');
+    background-size: cover;
+    background-position: top 20% center;
+    filter: blur(4px) grayscale(0.4);
+    transform: scale(1.04);
+}
+
+/* Flat dark wash over the photo */
+.sponsors-header-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: rgba(9, 9, 11, 0.72);
 }
 
 .sponsors-header-text {
@@ -47,6 +70,7 @@
 .sponsors-header-text > h3 {
     text-align: center;
     color: var(--main-text-color);
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
 }
 
 .sponsors-header-text > h1 {
@@ -55,7 +79,7 @@
 }
 
 .sponsors-header-text > h2 {
-    font-size: var(--font-base); /* 36px */
+    font-size: var(--font-base);
     margin-top: 0.625rem; /* 10px */
     margin-bottom: var(--font-xs);
 }
@@ -63,7 +87,17 @@
 .sponsors-header-text > h3 {
     font-size: 2.25rem; /* 36px */
     color: var(--accent-text-color);
-    margin-top: 0.625rem; /* 10px */
+}
+
+/* Short orange rule separating the two lines */
+.sponsors-header-text > h3::before {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 3px;
+    border-radius: 3px;
+    margin: 1.25rem auto 1rem;
+    background: var(--accent-text-color);
 }
 
 .sponsors-description-container > h2 {
@@ -242,4 +276,280 @@
 .strange-tier > * {
   position: relative;
   z-index: 2;
+}
+
+/* ---------- Intro: why sponsor + robot photo ---------- */
+
+.sponsors-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+    margin: 3rem 0 2rem;
+    text-align: left;
+    color: var(--main-text-color);
+}
+
+.sponsors-intro-text > h2 {
+    font-size: var(--font-lg);
+    margin-bottom: 0.75rem;
+}
+
+.sponsors-intro-text > p {
+    font-size: 1.35rem;
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+}
+
+.sponsors-intro-text > h3 {
+    font-size: 1.35rem;
+    color: var(--accent-text-color);
+    margin-bottom: 0.75rem;
+}
+
+.sponsors-funds {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.sponsors-funds > li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.35rem;
+}
+
+.sponsors-funds-emoji {
+    font-size: 1.9rem;
+    line-height: 1;
+}
+
+.sponsors-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin: 1.75rem 0 1rem;
+}
+
+.sponsors-cta > .btn {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.sponsors-cta-link {
+    font-size: var(--font-sm);
+    color: var(--main-text-color);
+}
+
+.sponsors-cta-link:hover {
+    color: var(--accent-text-color);
+}
+
+.sponsors-intro-text > .sponsors-cta-note {
+    font-size: var(--font-sm);
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0;
+}
+
+.sponsors-intro-photo {
+    margin: 0;
+}
+
+.sponsors-intro-photo > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+.sponsors-intro-photo > img:hover {
+    transform: none;
+}
+
+/* Keeps the "See sponsorship tiers" jump clear of the fixed navbar */
+#sponsorship-tiers {
+    scroll-margin-top: 100px;
+}
+
+.strange-tier .sponsor-tier {
+    margin-bottom: 0;
+}
+
+@media screen and (max-width: 960px) {
+    .sponsors-intro {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .sponsors-intro-text > p,
+    .sponsors-intro-text > h3,
+    .sponsors-funds > li {
+        font-size: var(--font-sm);
+    }
+}
+
+/* ---------- Tier colors and benefit dropdowns ---------- */
+
+.sponsor-tier {
+    --tier: var(--orange);
+    --tier-rgb: 255, 133, 43;
+    width: 100%;
+}
+
+.tier-diamond  { --tier: #9fe8ff; --tier-rgb: 159, 232, 255; }
+.tier-platinum { --tier: #d6dde6; --tier-rgb: 214, 221, 230; }
+.tier-gold     { --tier: #f2c14e; --tier-rgb: 242, 193, 78; }
+.tier-silver   { --tier: #bfc1c6; --tier-rgb: 191, 193, 198; }
+.tier-bronze   { --tier: #cd7f32; --tier-rgb: 205, 127, 50; }
+
+.sponsorship-tiers .sponsor-tier h2 {
+    color: var(--tier);
+}
+
+/* The tier title is the dropdown button */
+.tier-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.tier-toggle:hover {
+    background-color: rgba(var(--tier-rgb), 0.12);
+}
+
+.tier-toggle:focus-visible {
+    outline: 2px solid var(--tier);
+    outline-offset: 2px;
+}
+
+.tier-chevron {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    transition: transform 0.35s ease;
+}
+
+.sponsor-tier.is-open .tier-chevron {
+    transform: rotate(180deg);
+}
+
+/* grid-template-rows 0fr -> 1fr animates to the content's natural height */
+.tier-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sponsor-tier.is-open .tier-panel {
+    grid-template-rows: 1fr;
+}
+
+.tier-panel-inner {
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s linear 0.45s;
+}
+
+.sponsor-tier.is-open .tier-panel-inner {
+    visibility: visible;
+    transition: visibility 0s;
+}
+
+.sponsor-tier {
+    margin-bottom: 2.5rem;
+}
+
+.sponsorship-tiers .sponsor-tier > h2 {
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.sponsorship-tiers .tier-benefits {
+    max-width: 60rem;
+    margin: 0 auto 0.5rem;
+    font-size: var(--font-sm);
+    line-height: 1.5;
+}
+
+/* Tier list runs a little wider than the intro text so a full row of five cards fits */
+.sponsorship-tiers {
+    width: min(1560px, 92vw);
+    margin-left: calc((100% - min(1560px, 92vw)) / 2);
+}
+
+/* Sponsor logo cards: slightly smaller than the original 300px squares, wider than tall,
+   with more room between them */
+.sponsorship-tiers .cards-wrapper {
+    width: 100%;
+    margin: 1.25rem 0 0.5rem;
+}
+
+.sponsorship-tiers .cards-items {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.sponsorship-tiers .cards-item {
+    flex: 0 1 270px;
+    max-width: 270px;
+    margin: 0;
+}
+
+.sponsorship-tiers .cards-item-link,
+.sponsorship-tiers .cards-item-no-link {
+    border-width: 2px;
+    border-radius: 1.25rem;
+}
+
+.sponsorship-tiers .cards-item-pic-wrap {
+    aspect-ratio: 4 / 3;
+}
+
+/* Leave room above and below so round or tall logos (P&G, Publix, Gene Haas) aren't cramped */
+.sponsorship-tiers .cards-item-img {
+    height: 72%;
+}
+
+.sponsorship-tiers .cards-item-info {
+    padding: 0.25rem 0.75rem 0.75rem;
+}
+
+.sponsorship-tiers .cards-item-title {
+    font-size: var(--font-sm);
+}
+
+@media screen and (max-width: 1150px) {
+    .sponsorship-tiers .cards-items {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+
+    .sponsorship-tiers .cards-item {
+        flex-basis: 240px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tier-panel,
+    .tier-chevron {
+        transition: none;
+    }
 }

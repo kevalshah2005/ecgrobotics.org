@@ -23,6 +23,7 @@ function CardItem(props) {
 
   const linkStyle = {
     backgroundColor: props.backgroundColor,
+    '--card-text-color': props.textColor,
     boxShadow: `0 0 15px 5px ${props.glowColor || 'var(--orange)'}`,
   };
 

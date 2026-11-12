@@ -18,88 +18,170 @@
     width: 90%;
 }
 
-.blogs-container {
-display: grid;
-  grid-template-columns: repeat(auto-fill, 300px);
-  gap: 20px;
-  padding: 10px;
-  margin: 0 auto;
-  margin: 20px;
-  margin-bottom: 10px;
-  margin-left: 5px;
-  width: 100%;
+/* ---------- Timeline ---------- */
+
+.timeline-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2rem 0 1rem;
+    margin: 0 2rem;
+    scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
 }
-.blog-card{
+
+.timeline-scroll:focus-visible {
+    outline: 2px solid var(--accent-text-color);
+    outline-offset: 4px;
+}
+
+.timeline-track {
     position: relative;
-    width: 300px;
-    height: 400px;
-    background-color: rgb(22, 22, 22,.5);
-    transition: transform 0.2s ease; /* Smooth animation */
-    cursor: pointer; /* Changes mouse to a hand when hovering */
+    margin: 0 auto;
+    padding-top: 0.75rem;
+}
+
+/* Every card shares one grid cell and is pushed right by its own offset, so all
+   cards sit on the same baseline above the line. */
+.timeline-cards {
+    display: grid;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.timeline-item {
+    grid-area: 1 / 1;
+    align-self: end;
+}
+
+.timeline-card {
+    display: block;
+    padding: 8px;
+    text-align: left;
+    text-decoration: none;
+    color: var(--main-text-color);
+    background-color: rgba(22, 22, 22, 0.5);
     border-radius: 5px;
-    box-shadow: 0px 0px 2px rgb(255, 255, 255,1);
+    box-shadow: 0 0 2px rgba(255, 255, 255, 1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.blog-card:hover{
-    transform: scale(1.05); /* Grow 5% bigger on hover */
+
+.timeline-card:hover,
+.timeline-card:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+    outline: none;
 }
-.blog-thumbnail{
-  height: 240px;       /* max visible height */
-  overflow: hidden;    /* hides any part of the image that goes outside */
-    object-fit: cover;   /* keeps image filling container without distortion */
-  display: block;
-    position: absolute;
-    left: 10%;
-    top: 80px;
-    width: 240px;
+
+.timeline-card-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.timeline-card-meta > span,
+.timeline-card-meta > time {
+    font-size: 14px;
+}
+
+.timeline-card-title {
+    margin: 4px 0 8px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.timeline-card-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
     border-radius: 5px;
-    box-shadow: 0px 0px 5px rgb(255, 255, 255,.9);
 }
-.blog-thumbnail:hover{
+
+.timeline-card-img:hover {
     transform: none;
 }
-.blog-author{
-    position: absolute;
-    left: 5px;
-    top: 2px;
+
+.blogs-main .timeline-card-description {
+    margin: 8px 0 0;
     font-size: 14px;
-}
-.blog-date{
-    position: absolute;
-    right: 5px;
-    top: 2px;
-    font-size: 14px;
-}
-.blog-title{
-    left: 1w;
-    position: absolute;
     text-align: center;
-    top: 25px;
-    font-size: 20px;
-    width: 100%;
-    font-weight: bold;
-      display: -webkit-box;
-  -webkit-line-clamp: 2;  /* Number of lines to show */
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
-.blog-learn-more{
-    position: absolute;
-    top: 375px;
-    left: 40px;
-    font-size: 18px;
+
+/* Lines joining each card to its date */
+.timeline-stems {
+    display: block;
 }
-.blog-description{
-    margin-left: 5px;
-    margin-right: 5px;
+
+.timeline-stems line {
+    stroke: rgba(255, 255, 255, 0.45);
+    stroke-width: 1.5;
+}
+
+.timeline-axis {
+    position: relative;
+    height: 56px;
+    border-top: 2px solid var(--main-text-color);
+}
+
+.timeline-tick {
     position: absolute;
-    left: 1w;
-    top: 340px;
+    top: -9px;
+    width: 2px;
+    height: 16px;
+    margin-left: -1px;
+    background-color: var(--main-text-color);
+}
+
+.timeline-dot {
+    top: -7px;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background-color: var(--accent-text-color);
+}
+
+.timeline-label {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
     font-size: 14px;
+    line-height: 1.3;
+    color: var(--main-text-color);
 }
 
-@media  (max-width: 767px) {
-  .blogs-container { grid-template-columns: 1fr; margin-left: 0px; }
-  .blog-card { max-width: 300px; margin: 0 auto; }
+.timeline-tick-today .timeline-label {
+    color: var(--accent-text-color);
 }
 
+/* Marks the part of the line that is drawn shorter than real time */
+.timeline-break {
+    position: absolute;
+    top: -9px;
+    width: 14px;
+    height: 16px;
+    margin-left: -7px;
+    background-color: var(--main-bg-color);
+    border-left: 2px solid var(--main-text-color);
+    border-right: 2px solid var(--main-text-color);
+    transform: skewX(-20deg);
+}
+
+@media (max-width: 767px) {
+    .timeline-scroll {
+        margin: 0 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline-card {
+        transition: none;
+    }
+}

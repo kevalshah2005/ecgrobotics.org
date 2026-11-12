@@ -1,0 +1,119 @@
+import React, { useMemo } from 'react'
+import { Link } from 'react-router-dom'
+
+const DAY_MS = 24 * 60 * 60 * 1000
+const PX_PER_DAY = 24       // horizontal distance for one day between posts
+const CARD_WIDTH = 240
+const CARD_GAP = 28         // minimum space between neighbouring cards
+const START_X = 60          // where "Today" sits on the line
+const MAX_LEAD_DAYS = 30    // a longer gap between today and the newest post is drawn shortened
+const BREAK_PX = 180        // width of that shortened gap
+const STEM_HEIGHT = 36      // space between the cards and the line
+const END_PAD = 60
+
+// Accepts "MM-DD-YYYY" (what posts use) or "YYYY-MM-DD"; returns a local date at midnight.
+function parsePostDate(value) {
+  if (!value) return null
+  const parts = value.split('-').map(Number)
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return null
+  const [a, b, c] = parts
+  const date = a > 999 ? new Date(a, b - 1, c) : new Date(c, a - 1, b)
+  return Number.isNaN(date.getTime()) ? null : date
+}
+
+const formatDate = (date) =>
+  date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+
+const daysBetween = (later, earlier) => Math.round((later - earlier) / DAY_MS)
+
+function layoutTimeline(posts) {
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+
+  // Newest first; posts without a usable date are left off the line.
+  const dated = posts
+    .map((post) => ({ post, date: parsePostDate(post.postData?.publishDate) }))
+    .filter((item) => item.date)
+    .sort((x, y) => y.date - x.date)
+
+  if (dated.length === 0) return null
+
+  const newest = dated[0].date
+  const leadDays = Math.max(0, daysBetween(today, newest))
+  const compressed = leadDays > MAX_LEAD_DAYS
+  const newestX = START_X + (compressed ? BREAK_PX : Math.max(leadDays * PX_PER_DAY, CARD_WIDTH / 2 + CARD_GAP))
+
+  let previousRight = -Infinity
+  const items = dated.map(({ post, date }) => {
+    const dotX = newestX + daysBetween(newest, date) * PX_PER_DAY
+    // Centre the card over its date, but slide it right if it would overlap the previous card.
+    const left = Math.max(dotX - CARD_WIDTH / 2, previousRight + CARD_GAP, 0)
+    previousRight = left + CARD_WIDTH
+    return { post, date, dotX, left }
+  })
+
+  const width = Math.max(previousRight, items[items.length - 1].dotX) + END_PAD
+  return { today, compressed, newestX, items, width }
+}
+
+export default function BlogTimeline({ posts }) {
+  const layout = useMemo(() => layoutTimeline(posts), [posts])
+  if (!layout) return null
+
+  const { today, compressed, newestX, items, width } = layout
+
+  return (
+    <div className="timeline-scroll" tabIndex={0} aria-label="Blog posts, newest first">
+      <div className="timeline-track" style={{ width }}>
+        <ol className="timeline-cards">
+          {items.map(({ post, date, left }) => (
+            <li key={post.folderName} className="timeline-item" style={{ marginLeft: left, width: CARD_WIDTH }}>
+              <Link to={`/blog/${post.postData.path}`} className="timeline-card">
+                <div className="timeline-card-meta">
+                  <span>{post.postData.author}</span>
+                  <time dateTime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+                </div>
+                <h2 className="timeline-card-title">{post.postData.title}</h2>
+                {post.postData.thumbnail && (
+                  <img src={post.postData.thumbnail} alt="" className="timeline-card-img" />
+                )}
+                {post.postData.description && (
+                  <p className="timeline-card-description">{post.postData.description}</p>
+                )}
+              </Link>
+            </li>
+          ))}
+        </ol>
+
+        {/* Connectors from each card down to its date on the line */}
+        <svg className="timeline-stems" width={width} height={STEM_HEIGHT} aria-hidden="true">
+          {items.map(({ post, left, dotX }) => (
+            <line
+              key={post.folderName}
+              x1={left + CARD_WIDTH / 2}
+              y1={0}
+              x2={dotX}
+              y2={STEM_HEIGHT}
+            />
+          ))}
+        </svg>
+
+        <div className="timeline-axis" aria-hidden="true">
+          <span className="timeline-tick timeline-tick-today" style={{ left: START_X }}>
+            <span className="timeline-label">Today<br />{formatDate(today)}</span>
+          </span>
+
+          {compressed && (
+            <span className="timeline-break" style={{ left: (START_X + newestX) / 2 }} />
+          )}
+
+          {items.map(({ post, date, dotX }) => (
+            <span key={post.folderName} className="timeline-tick timeline-dot" style={{ left: dotX }}>
+              <span className="timeline-label">{formatDate(date)}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}

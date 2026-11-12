@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import './Blog.css'
+import BlogTimeline from './BlogTimeline'
 
 import logo731 from '/assets/logo731.webp'
 import logo5795 from '/assets/logo5795.webp'
@@ -48,9 +48,6 @@ function parseFolderName(folderName) {
 
 export default function Blog() {
   const [posts, setPosts] = useState([])
- const navigate = useNavigate()
-  // simple width calc copied from your original
-  const cardWidth = '300px'
 
   useEffect(() => {
     // <-- IMPORTANT: relative path because Blogs is a sibling folder of this file
@@ -101,39 +98,11 @@ export default function Blog() {
         This is where you can find blogs from ECG Robotics, FTC 731, 5795, 6183, 10195, and FRC 1533.
       </p>
 
-      <div className="blogs-container">
-        {posts.length === 0 ? (
-          <p className="no-posts">No posts found</p>
-        ) : (
-          posts.map((post, i) => (
-            <div key={i} className="blog-card" style={{ width: cardWidth }} onClick={() => navigate(`/blog/${post.postData.path}`)}>
-                
-                  <p className="blog-author">
-                {post.postData?.author}
-              </p>
-              <p className = "blog-date">
-                {post.postData?.publishDate}
-                </p>
-                 <h2 className = "blog-title">{post.postData?.title}</h2>
-              {post.postData?.thumbnail && (
-                <img
-                  src={post.postData.thumbnail}
-                  alt={post.postData.title || 'Blog thumbnail'}
-                  className="blog-thumbnail"
-                />
-              )}
-              <p className = "blog-learn-more">
-                Click here to learn more!
-                </p>
-
-              <div className = "blog-description">
-                {post.postData?.description} 
-                </div>
-            
-            </div>
-          ))
-        )}
-      </div>
+      {posts.length === 0 ? (
+        <p className="no-posts">No posts found</p>
+      ) : (
+        <BlogTimeline posts={posts} />
+      )}
     </div>
   )
 }

@@ -1,76 +1,75 @@
 .footer-container {
     border-top: 3px solid var(--border-color);
     background-color: var(--black);
-    padding: 2.5rem;
+    padding: 1.25rem 2.5rem;
+}
+
+/* One flat row: logo | three paragraphs | donate, with the heading above the paragraphs */
+.footer-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+        ".     title  ."
+        "brand join   social";
+    align-items: center;
+    column-gap: 6rem;
+    row-gap: 0.75rem;
+    max-width: 1600px;
+    margin: 0 auto;
+    color: var(--main-text-color);
+}
+
+.footer-title {
+    grid-area: title;
+    text-align: center;
+    font-size: 1.75rem;
+}
+
+.footer-brand {
+    grid-area: brand;
     display: flex;
     flex-direction: column;
     align-items: center;
-}
-
-.footer-join {
-    color: var(--main-text-color);
-    text-align: center;
-    margin-bottom: var(--font-base);
-    width: 100%;
-}
-
-.footer-join > h1 {
-    margin-bottom: var(--font-base);
-    font-size: var(--font-lg);
+    gap: 0.375rem;
 }
 
 .footer-join-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    grid-area: join;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem;
-    max-width: 1000px;
-    margin: 0 auto;
     text-align: center;
 }
 
 .footer-join-section {
-    flex: 1 1 250px;
-    min-width: 250px;
     color: var(--main-text-color);
 }
 
 .footer-join-section > h2 {
-    font-size: var(--font-base);
-    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+    margin-bottom: 0.375rem;
 }
 
 .footer-join-section > p {
-    font-size: var(--font-sm);
+    font-size: 1.1rem;
+    line-height: 1.45;
     margin: 0;
 }
 
-.social-media {
-    width: 100%;
-}
-
-.social-media-wrap {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    max-width: 1000px;
-    width: 90%;
-    margin: 2rem auto 0 auto;
-    gap: 1rem;
-}
-
 .footer-logo img.social-logo {
-    max-width: 150px;
+    display: block;
+    max-width: 100px;
     height: auto;
 }
 
 .website-rights {
     color: var(--main-text-color);
     font-size: var(--font-xs);
+    white-space: nowrap;
 }
 
 .social-icons {
+    grid-area: social;
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -91,35 +90,25 @@
     object-fit: contain;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 960px) {
     .footer-container {
-        padding: 1.5rem;
+        padding: 1.25rem 1.5rem;
     }
 
-    .footer-join > h1 {
-        font-size: var(--font-lg);
+    .footer-inner {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "title"
+            "join"
+            "brand"
+            "social";
+        justify-items: center;
+        row-gap: 1rem;
     }
 
-    .footer-join-section > h2 {
-        font-size: var(--font-base);
-    }
-
-    .footer-join-section > p {
-        font-size: var(--font-xs);
-    }
-
-    .social-media-wrap {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-
-    .footer-logo img.social-logo {
-        max-width: 120px;
-    }
-
-    .website-rights {
-        font-size: var(--font-xxs);
+    .footer-join-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
     }
 
     .social-icon-img {

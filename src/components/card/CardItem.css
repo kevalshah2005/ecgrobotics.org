@@ -100,7 +100,7 @@
 }
 
 .cards-item-title {
-    color: var(--main-text-color);
+    color: var(--card-text-color, var(--main-text-color));
     font-size: var(--font-base);
     text-align: center;
     word-wrap: break-word;
