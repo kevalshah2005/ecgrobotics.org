@@ -1,221 +1,130 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useState } from 'react';
 import './TeamPage10195.css';
+import './shared10195/Shared10195.css';
 
-import exampleGalleryImage from '/assets/731_2019teampic.webp';
-import IntoTheDeepPage10195 from './INTOTHEDEEP10195/IntoTheDeepPage10195'; // No curly braces
-import DecodePage10195 from './DECODE10195/DecodePage10195'; // No curly braces
+import seasons from './seasons10195';
+import SeasonView10195 from './shared10195/SeasonView10195';
 
-import teamLogo from '/assets/FTC10195/NightOwlsWebsiteLogoTemp.png';
-import IntoTheDeepLogo from '/assets/FTC10195/IntoTheDeepLogo.webp';
-import DecodeLogo from '/assets/FTC10195/DecodeLogo.webp';
+import teamLogo from '/assets/logo10195.webp';
 import AutoSixSamp from '/assets/FTC10195/AutoSixSamp.mp4';
 import youtubeLogo from '/assets/YoutubeLogo.webp';
 import instagramLogo from '/assets/InstagramLogo.webp';
 import gmailLogo from '/assets/GmailLogo.png';
-import teamRoster from '/assets/FTC10195/NightOwlsTeamRoster.png';
-import someWhereElse from '/assets/FTC10195/TeamSomewhereElse.jpg';
-//team photos!!
-import teamPhoto1 from '/assets/FTC10195/TeamAtStates.jpg';
-import teamPhoto2 from '/assets/FTC10195/TeamMechNest.jpg';
-import teamPhoto3 from '/assets/FTC10195/TeamVictory.jpg';
-import teamPhoto4 from '/assets/FTC10195/TeamAtParkingLot.jpg';
-import teamPhoto5 from '/assets/FTC10195/TeamOnBench.jpg';
 
-import Gallery from '../../../gallery/Gallery';
+const current = seasons.find((s) => s.current) || seasons[0];
 
-/* edit gallery images as needed */
-
-const yearData = {
-  INTOTHEDEEP: "",
-  DECODE: ""
-};
+const socials = [
+  { href: 'https://www.instagram.com/ftc10195/', icon: instagramLogo, label: 'Instagram', handle: '@ftc10195' },
+  { href: 'https://www.youtube.com/@ftc10195', icon: youtubeLogo, label: 'YouTube', handle: '@ftc10195' },
+  { href: 'mailto:ftc10195@ecgrobotics.org', icon: gmailLogo, label: 'Email', handle: 'ftc10195@ecgrobotics.org' },
+];
 
 const TeamPage10195 = () => {
-    const teamContainerRef = useRef(null);
-    const [galleryWidth, setGalleryWidth] = useState(0);
-    const [activeYear, setActiveYear] = useState('INTOTHEDEEP');
+  const [activeId, setActiveId] = useState(current.id);
+  const active = seasons.find((s) => s.id === activeId) || current;
 
-    useEffect(() => {
-        if (teamContainerRef.current) {
-            const computedStyle = getComputedStyle(teamContainerRef.current);
-            const maxWidth = parseFloat(computedStyle.maxWidth);
-            setGalleryWidth(maxWidth);
-        }
-    }, []);
+  const facts = [
+    { value: '2015', label: 'Founded' },
+    { value: current.team?.length || '—', label: 'Members' },
+    { value: '3', label: 'High schools' },
+    { value: seasons.reduce((n, s) => n + (s.awards?.length || 0), 0), label: 'Awards since 2020' },
+  ];
 
-    console.log(galleryWidth);
+  return (
+    <div className="owls-10195">
+      <div className="video-background-10195">
+        <video autoPlay muted loop playsInline className="video-10195">
+          <source src={AutoSixSamp} type="video/mp4" />
+        </video>
+        <div className="overlay-10195" />
+      </div>
 
-
-
-    return (
-          <div>
-            <div className="video-background-10195">
-      <video autoPlay muted loop playsInline className="video-10195">
-        <source src={AutoSixSamp} type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-      <div className="overlay-10195"  />
-    </div>
-        <div className="team-container-10195" ref={teamContainerRef}>
-        
-            <h1 className = "team-logo-10195">
-            <img src={teamLogo} alt="TeamLogo" className = "team-logo-10195" />
-            </h1>
-            <br />
-                <br />
-            <div className="social-links-10195">
-                <a href="https://www.youtube.com/@ftc10195">
-                    <img src={youtubeLogo} alt="YouTube" />
-                </a>
-                <a href="https://www.instagram.com/ftc10195/?hl=en" target="_blank" rel="noopener noreferrer">
-                    <img src={instagramLogo} alt="Instagram" />
-                </a>
-                <a href="mailto:ftc10195@ecgrobotics.org" target="_blank" rel="noopener noreferrer">
-                    <img src={gmailLogo} alt="Gmail" />
-                </a>
-                {/* Add more social links as needed */}
-            </div>
-            <br />
-                <br />
-            <section className="overview-10195">
-                <h2>Overview</h2>
-                <p>
-Welcome to the official team page for FTC 10195 the Night Owls! Our team is composed of 13 members from 3 different high schools across the Piedmont Triad Area. We participate in FTC to develop skills, meet new people, have fun, and, most importantly, promote and expand STEM in our community.
-<br />
-<br />
- Founded in 2015, we are the newest FTC team in ECG Robotics. 
-The year 2025 marks eleven years of us existing as a team, however, despite our extensive history, we have yet to go to the FIRST Tech Challenge World Championship.
-<br />
- We hope that our hard work, innovation, and the generations of alumni and mentors who came before us will provide the push we need.
-  This year, after eleven years, we will make it! 
-  Houston here we come! 
-  <br />
-  Hoot Hoot!
-
-
-</p>
-            </section>
-            <br />
-            <br />
-            <br />
-            <br />
-            <br />
-            <br />
-            <img src={teamRoster} alt="teamRoster" className = "team-roster-10195" />
-            <br />
-            <br />
-            <br />
-            <br />
-            <br />
-            <br />
-            <section className="history-10195">
-                <br />
-                <p>Awards</p>
-                <br />
-                <br />
-                <ul>
-                    <li><b>2024-2025: INTO THE DEEP</b>
-                        <ul>
-                            <li>Salem Qualifier - Inspire Award 2nd Place</li>
-                            <li>Sanford Qualifier - Inspire Award Winner & Finalist Aliance</li>
-                            <li>NC State Championship - Innovate Award 2nd Place</li>
-                            <li>LOKI - Intelligent Integration Award Winner</li>
-                             <li>Carolina Premier Event - 3rd Place Alliance</li>
-                        </ul>
-                    </li>
-                    <li> <b>2023-2024: CENTERSTAGE</b>
-                        <ul>
-                            <li>Southern Guilford Qualifier - Motivate Award Winner</li>
-                            <li>Sanford Qualifier - Connect Award Winner</li>
-                            <li>NC State Championship - Motivate Award</li>
-                        </ul>
-                    </li>
-                    <li><b> 2022-2023: POWERPLAY</b>
-                        <ul>
-                            <li>Smithfield Qualifier - Connect Award Winner</li>
-                        </ul>
-                    </li>
-                     <li><b>2021-2022: Freight Frenzy</b>
-                        <ul>
-                            <li>Sanford Qualifier - Connect Award Winner</li>
-                            <li>Remote 4 Qualifier - Control Award Winner & Inspire Award 3rd Place</li>
-                        </ul>
-                    </li>
-                    <li><b>2020-2021: Ultimate Goal</b>
-                        <ul>
-                            <li>NC FTC 2 Qualifier - Motivate Award Winner & Inspire Award 3rd Place </li>
-                            <li>NC FTC 9 Qualifier - Inspire Award Winner </li>
-                        </ul>
-                    </li>
-                    {/* Add more achievements as needed */}
-                </ul>
-                <br />
-                <br />
-                 <img src={teamPhoto3} alt="teamPhoto3" className = "award-picture-10195" />
-            </section>
-           
-           
+      {/* ── Hero ── */}
+      <section className="owls-hero-10195">
+        <img src={teamLogo} alt="Night Owls 10195 logo" className="owls-logo-10195" />
+        <div className="owls-hero-text-10195">
+          <span className="owls-kicker-10195">FIRST Tech Challenge · Team 10195</span>
+          <h1 className="owls-title-10195">Night Owls</h1>
+          <p className="owls-sub-10195">Greensboro, NC · ECG Robotics</p>
+          <div className="owls-socials-10195">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                className="owls-social-10195"
+                target={s.href.startsWith('http') ? '_blank' : undefined}
+                rel="noopener noreferrer"
+              >
+                <img src={s.icon} alt="" />
+                <span>{s.label}</span>
+              </a>
+            ))}
+          </div>
         </div>
+      </section>
 
-         <div className="team-container-10195" ref={teamContainerRef}>
-               <h1>
-                    Seasons
-                </h1>
-                <p>
-                  Click on a season to see more info
-                  </p>
-
-            <div className="timeline-container-10195">
-                
-      <div className="timeline-10195">
-        {Object.keys(yearData).map((year) => (
-          <div 
-            key={year} 
-className={`timeline-seasons-10195${year === activeYear ? '-selected' : ''}`}
-            onClick={() => setActiveYear(year)}
-          >  
-            
-             {(() => {
-            switch (year) {
-        case "INTOTHEDEEP":
-          return  <img src={IntoTheDeepLogo} alt="IntoTheDeepLogo" className = "timeline-seasons-picture-10195"/>;
-        case "DECODE":
-          return <img src={DecodeLogo} alt="DecodeLogo" className = "timeline-seasons-picture-10195"/>;
-      }
-      
-     
-    })()}
-
-
- 
+      <div className="owls-facts-10195">
+        {facts.map((f) => (
+          <div key={f.label} className="owls-fact-10195">
+            <b>{f.value}</b>
+            <span>{f.label}</span>
           </div>
         ))}
       </div>
-      
-      {/* Content Area */}
-      <div className="timeline-content-10195">
-          <h2>
-    {(() => {
-      switch (activeYear) {
-        case "INTOTHEDEEP":
-           return <IntoTheDeepPage10195 onClick/>;
-          
-        case "DECODE":
-          return <DecodePage10195 onClick/>;
-        default:
-          return activeYear;
-      }
-    })()}
 
-  </h2>
-        <p>{
-            yearData[activeYear]
-        }</p>
-      </div>
+      {/* ── Team photo + about ── */}
+      <section className="owls-card-10195 owls-about-10195">
+        {current.teamPhoto && (
+          <figure className="owls-teamphoto-10195">
+            <img src={current.teamPhoto} alt={current.teamPhotoCaption || 'Night Owls team photo'} />
+            <figcaption>{current.teamPhotoCaption}</figcaption>
+          </figure>
+        )}
+        <div className="owls-about-text-10195">
+          <h2 className="owls-h2-10195">Who we are</h2>
+          <p>
+            Welcome to the official team page for FTC 10195, the Night Owls! Our team is made up of{' '}
+            {current.team?.length} members from 3 different high schools across the Piedmont Triad Area.
+            We participate in FTC to develop skills, meet new people, have fun, and, most importantly,
+            promote and expand STEM in our community.
+          </p>
+          <p>
+            Founded in 2015, we are the newest FTC team in ECG Robotics. Despite our long history, we have
+            yet to go to the FIRST Tech Challenge World Championship. We hope that our hard work, innovation,
+            and the generations of alumni and mentors who came before us will give us the push we need.
+          </p>
+          <p className="owls-hoot-10195">Houston, here we come! Hoot Hoot!</p>
+        </div>
+      </section>
+
+      {/* ── Seasons ── */}
+      <section className="owls-card-10195">
+        <div className="owls-section-head-10195">
+          <h2 className="owls-h2-10195">Seasons</h2>
+          <p>Pick a season to see the team, robot, outreach and awards.</p>
+        </div>
+
+        <nav className="season-picker-10195" aria-label="Seasons">
+          {seasons.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              className={`season-pick-10195${s.id === active.id ? ' is-active' : ''}`}
+              aria-pressed={s.id === active.id}
+              onClick={() => setActiveId(s.id)}
+            >
+              <span className="season-pick-inner-10195">
+                <small>{s.years}</small>
+                <b>{s.name}</b>
+              </span>
+            </button>
+          ))}
+        </nav>
+
+        <SeasonView10195 season={active} excludePhoto={current.teamPhoto} />
+      </section>
     </div>
-        </div>
-        </div>
-    );
+  );
 };
 
 export default TeamPage10195;
