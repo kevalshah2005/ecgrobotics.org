@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react'
 import './Blog.css'
 import BlogTimeline from './BlogTimeline'
+import EventCalendar from './EventCalendar'
 
 import logo731 from '/assets/logo731.webp'
 import logo5795 from '/assets/logo5795.webp'
@@ -46,49 +46,30 @@ function parseFolderName(folderName) {
   }
 }
 
+// Relative path because Blogs is a sibling folder of this file. BlogTimeline puts the posts in date order.
+const modules = import.meta.glob('./Blogs/*/Post.jsx', { eager: true })
+const posts = Object.entries(modules).map(([path, module]) => {
+  // path example: './Blogs/10195_091125_NightOwls.../Post.jsx'
+  const folderName = path.split('/').slice(-2, -1)[0]
+
+  // prefer module.postData if present, otherwise parse folder name
+  let postData = module.postData || {}
+
+  if (!postData.title || !postData.author || !postData.publishDate || !postData.thumbnail) {
+    const parsed = parseFolderName(folderName)
+    postData = {
+      title: postData.title || parsed.title,
+      author: postData.author || parsed.author,
+      publishDate: postData.publishDate || parsed.publishDate || '',
+      // pick provided thumbnail, otherwise the team logo by author id, otherwise the club logo
+      thumbnail: postData.thumbnail || teamLogos[parsed.author] || logo
+    }
+  }
+
+  return { postData, folderName }
+})
+
 export default function Blog() {
-  const [posts, setPosts] = useState([])
-
-  useEffect(() => {
-    // <-- IMPORTANT: relative path because Blogs is a sibling folder of this file
-    const modules = import.meta.glob('./Blogs/*/Post.jsx', { eager: true })
-
-    const loaded = Object.entries(modules).map(([path, module]) => {
-      // path example: '/src/components/pages/blog/Blogs/10195_091125_NightOwls.../Post.jsx'
-      const folderName = path.split('/').slice(-2, -1)[0]
-
-      // prefer module.postData if present, otherwise parse folder name
-      let postData = module.postData || {}
-
-      if (!postData.title || !postData.author || !postData.publishDate || !postData.thumbnail) {
-        const parsed = parseFolderName(folderName)
-        postData = {
-          title: postData.title || parsed.title,
-          author: postData.author || parsed.author,
-          publishDate: postData.publishDate || parsed.publishDate || '',
-          // pick provided thumbnail, otherwise the team logo by author id, otherwise default to 10195 logo
-          thumbnail: postData.thumbnail || teamLogos[parsed.author] || logo
-        }
-      }
-
-      return {
-        Component: module.default,
-        postData,
-        folderName,
-        path
-      }
-    })
-
-    // sort newest -> oldest if publishDate exists
-    loaded.sort((a, b) => {
-      const da = a.postData.publishDate ? new Date(a.postData.publishDate) : new Date(0)
-      const db = b.postData.publishDate ? new Date(b.postData.publishDate) : new Date(0)
-      return db - da
-    })
-
-    setPosts(loaded)
-  }, [])
-
   return (
     <div className="blogs-main">
       <div className="ecg-shell">
@@ -99,6 +80,12 @@ export default function Blog() {
           </p>
         </header>
 
+        <section className="blog-calendar-section" aria-labelledby="calendar-title">
+          <h2 className="ecg-section-title" id="calendar-title">Calendar</h2>
+          <EventCalendar />
+        </section>
+
+        <h2 className="ecg-section-title blog-articles-title">Articles</h2>
         {posts.length === 0 && <p className="no-posts">No posts found</p>}
       </div>
 

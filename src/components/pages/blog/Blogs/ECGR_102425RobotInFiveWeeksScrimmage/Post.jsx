@@ -1,5 +1,5 @@
 import React from 'react'
-import thumbnail from '/assets/Blog/ECGR/RI5WThumbnail.png'
+import thumbnail from '/assets/Blog/ECGR/RI5WThumbnailCard.webp'
 
 export const postData = {
   title: "Robot In Five Weeks Scrimmage",

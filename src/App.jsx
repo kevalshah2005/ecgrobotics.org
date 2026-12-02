@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { Component, lazy, Suspense } from 'react'
+import "aos/dist/aos.css";
 import Navbar from './components/navbar/Navbar'
 import { BrowserRouter as Router, Route, Routes, useLocation, Navigate } from 'react-router-dom';
 import Home from './components/pages/home/Home'
@@ -7,11 +8,14 @@ import Footer from './components/footer/Footer';
 import Contact from './components/pages/contact/Contact';
 import Join from './components/pages/join/Join';
 import Teams from './components/pages/teams/Teams';
-import TeamPage731 from './components/pages/teamPages/teamPage731/TeamPage731';
-import TeamPage5795 from './components/pages/teamPages/teamPage5795/TeamPage5795';
-import TeamPage6183 from './components/pages/teamPages/teamPage6183/TeamPage6183';
-import TeamPage10195 from './components/pages/teamPages/teamPage10195/TeamPage10195';
-import TeamPage1533 from './components/pages/teamPages/teamPage1533/TeamPage1533';
+import './components/pages/teamPages/teamPage731/TeamPage731.css';
+import './components/pages/teamPages/teamPage5795/TeamPage5795.css';
+import './components/pages/teamPages/teamPage6183/TeamPage6183.css';
+import './components/pages/teamPages/teamPage6183/DECODE6183/DecodePage6183.css';
+import './components/pages/teamPages/teamPage10195/TeamPage10195.css';
+import './components/pages/teamPages/teamPage10195/INTOTHEDEEP10195/IntoTheDeepPage10195.css';
+import './components/pages/teamPages/teamPage10195/DECODE10195/DecodePage10195.css';
+import './components/pages/teamPages/teamPage1533/TeamPage1533.css';
 
 import { useEffect } from "react";
 import Sponsors from './components/pages/sponsors/Sponsors';
@@ -26,7 +30,34 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Analytics } from "@vercel/analytics/react";
 
 import AOS from "aos";
-import "aos/dist/aos.css";
+
+// The team pages load on demand (FTC 6183 alone brings three.js and a 24 MB model). Their stylesheets are
+// imported above, in the original order, so the cascade stays exactly as it was.
+const TeamPage731 = lazy(() => import('./components/pages/teamPages/teamPage731/TeamPage731'));
+const TeamPage5795 = lazy(() => import('./components/pages/teamPages/teamPage5795/TeamPage5795'));
+const TeamPage6183 = lazy(() => import('./components/pages/teamPages/teamPage6183/TeamPage6183'));
+const TeamPage10195 = lazy(() => import('./components/pages/teamPages/teamPage10195/TeamPage10195'));
+const TeamPage1533 = lazy(() => import('./components/pages/teamPages/teamPage1533/TeamPage1533'));
+
+// Shown when a page cannot be drawn, most likely because its chunk is gone after a deploy and the one
+// automatic reload (main.jsx) did not help. Page's key remounts this, so other pages still open.
+class PageError extends Component {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children;
+
+    return (
+      <div className="ecg-shell ecg-section ecg-prose" role="alert">
+        <p className="ecg-lead">This page could not be loaded. <a href="">Reload the page</a> to try again.</p>
+      </div>
+    );
+  }
+}
 
 // For some reason it doesn't automatically scroll to top when switching pages, so this is needed
 function ScrollToTop() {
@@ -66,10 +97,12 @@ function App() {
 
   return (
     <>
-      <Router>
+      <Router future={{ v7_startTransition: true }}>
         <ScrollToTop />
         <Navbar />
+        <Suspense fallback={<main className="ecg-page" style={{ minHeight: '100vh' }} />}>
         <Page>
+        <PageError>
         <Routes>
           <Route path='/' exact element={<Home />} />
           <Route path='/about' exact element={<About />} />
@@ -91,8 +124,10 @@ function App() {
         <Route path='/blog/Robot-In-Five-Weeks-Scrimmage' exact element={<Article3/>} />
 
         </Routes>
+        </PageError>
         </Page>
         <Footer />
+        </Suspense>
       </Router>
       <SpeedInsights />
       <Analytics />

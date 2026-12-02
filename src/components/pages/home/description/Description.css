@@ -34,7 +34,7 @@
 
 .home-head  { grid-area: head; }
 .home-text  { grid-area: text; }
-/* Team list ends where the paragraph measure ends, so the arrows line up with the text */
+/* Below 1024px the team list ends where the paragraph measure ends, so the arrows line up with the text */
 .home-teams { grid-area: teams; min-width: 0; max-width: var(--ecg-measure); }
 
 /* Never wider than the photos were before the redesign: 480px on tablets,
@@ -58,11 +58,11 @@
     line-height: 1.3;
 }
 
-/* Hanging layout: a 4fr margin for headings and photos, an 8fr column for
-   everything that is read. Same proportions as .ecg-section--hang elsewhere. */
+/* Hanging layout: headings and photos on the left, everything that is read on the right.
+   The left column is wider than in .ecg-section--hang because it carries photos. */
 @media screen and (min-width: 1024px) {
     .home-grid {
-        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
         column-gap: var(--ecg-space-5);
         row-gap: var(--ecg-space-5);
         grid-template-areas:
@@ -81,7 +81,9 @@
         align-self: baseline;
     }
 
-    .home-figure {
+    /* Photo fills its column; the team rows run to the shell edge */
+    .home-figure,
+    .home-teams {
         max-width: none;
     }
 }

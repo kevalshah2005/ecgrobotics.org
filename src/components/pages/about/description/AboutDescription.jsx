@@ -1,46 +1,57 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import './AboutDescription.css'
 import Gallery from '../../../gallery/Gallery'
-import teampic_1533_2022 from '/assets/1533_2022teampic.webp'
-import teampic_1533_2023 from '/assets/1533_2023teampic.webp'
-import teampic_1533_states_2024 from '/assets/1533_2024statesteam.webp'
-import working_5795 from '/assets/5795_working.webp'
+import teampic_1533_2022 from '/assets/1533_2022teampic-800.webp'
+import teampic_1533_2023 from '/assets/1533_2023teampic-800.webp'
+import teampic_1533_states_2024 from '/assets/1533_2024statesteam-800.webp'
+import working_5795 from '/assets/5795_working-800.webp'
 import bot_731_2024 from '/assets/731_2024bot.webp'
 import teampic_731_2019 from '/assets/731_2019teampic.webp'
 import climb_1533_2018 from '/assets/1533_2018climb.webp'
 import teampic_1533_2018 from '/assets/1533_2018teampic.webp'
 import working_6183 from '/assets/6183_working.webp'
-import teampic_10195_2025 from '/assets/10195_2025teampic.webp'
-import 'aos/dist/aos.css'
+import teampic_10195_2025 from '/assets/10195_2025teampic-800.webp'
 
-// Fisher-Yates shuffle
-function shuffle(array) {
+const IMAGES_LEFT = [
+  teampic_1533_2022,
+  teampic_1533_2023,
+  working_5795,
+  bot_731_2024,
+  teampic_731_2019,
+];
+
+const IMAGES_RIGHT = [
+  climb_1533_2018,
+  teampic_1533_2018,
+  working_6183,
+  teampic_1533_states_2024,
+  teampic_10195_2025,
+];
+
+// Fisher-Yates shuffle of a copy
+function shuffled(images) {
+  const array = [...images];
   for (let i = array.length - 1; i > 0; i--) {
     let j = Math.floor(Math.random() * (i + 1));
     [array[i], array[j]] = [array[j], array[i]];
   }
+  return array;
 }
 
+// At most 400px: Gallery's slide ends at -400px, so a wider photo would vanish while still in view
+const galleryWidth = () => Math.min(400, Math.max(220, window.innerWidth * 0.3));
+
 function AboutDescription() {
-  var galleryImagesLeft = [
-    teampic_1533_2022,
-    teampic_1533_2023,
-    working_5795,
-    bot_731_2024,
-    teampic_731_2019,
-  ];
+  // One random order per visit, kept while the photos resize with the window
+  const [imagesLeft] = useState(() => shuffled(IMAGES_LEFT));
+  const [imagesRight] = useState(() => shuffled(IMAGES_RIGHT));
+  const [width, setWidth] = useState(galleryWidth);
 
-  var galleryImagesRight = [
-    climb_1533_2018,
-    teampic_1533_2018,
-    working_6183,
-    teampic_1533_states_2024,
-    teampic_10195_2025,
-  ];
-
-  // Randomize order of images
-  shuffle(galleryImagesLeft);
-  shuffle(galleryImagesRight);
+  useEffect(() => {
+    const onResize = () => setWidth(galleryWidth());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   return (
     <div>
@@ -55,10 +66,10 @@ function AboutDescription() {
         <div className="about-us-description-container ecg-shell">
           <div className="about-us-gallery ecg-enter" style={{ '--ecg-i': 2 }}>
             <Gallery 
-              images={galleryImagesLeft}
+              images={imagesLeft}
               left={true}
-              width = {window.innerWidth * 0.3}
-              height = {window.innerWidth * 0.3 * 0.625}
+              width={width}
+              height={width * 0.625}
             />
           </div>
 
@@ -79,10 +90,10 @@ function AboutDescription() {
 
           <div className="about-us-gallery about-us-gallery--mid" data-aos="fade-up">
             <Gallery 
-              images={galleryImagesRight}
+              images={imagesRight}
               left={false}
-              width = {window.innerWidth * 0.3}
-              height = {window.innerWidth * 0.3 * 0.625}
+              width={width}
+              height={width * 0.625}
             />
           </div>
 
@@ -90,7 +101,7 @@ function AboutDescription() {
             <h2 className="ecg-section-title">Our History</h2>
             <div className="ecg-prose">
               <p>ECG Robotics was formed in 2004 and started out with a single team – FRC Team 1533 Triple Strange. As the club grew, it added FTC Team 731 Wannabee Strange in 2007.</p>
-              <p>Over the next decade, ECG Robotics continued to expand, adding additional FTC teams in 2011 (FTC 5795 Back to the Drawing Board), 2012 (FTC 6183 Thunderducks), and 2015 (FTC 10195 Night Owls). Together with their adult mentors, all five teams have worked to inspire students across Guilford County, build capable, award-winning robots, and spread a love of robotics and STEM throughout their community.</p>
+              <p>Over the next decade, ECG Robotics continued to expand, adding additional FTC teams in 2011 (FTC 5795 Back to the Drawing Board), 2012 (FTC 6183 Thunderducks), and 2015 (FTC 10195 Night Owls). Together with their adult mentors, all five teams have worked to inspire students across the Greater Triad Region, build capable, award-winning robots, and spread a love of robotics and STEM throughout their community.</p>
             </div>
           </section>
         </div>

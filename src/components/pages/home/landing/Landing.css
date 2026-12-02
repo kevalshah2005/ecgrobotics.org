@@ -65,7 +65,6 @@ video {
 
 .landing-tagline {
   margin-top: 0.75rem;
-  max-width: 30ch;
   color: var(--main-text-color);
   font-size: var(--ecg-text-body);
   font-weight: 500;
@@ -129,19 +128,16 @@ video {
   margin: 0;
 }
 
+/* Two lines on phones and tablets, one on desktop */
+@media screen and (max-width: 960px) {
+  .landing-tagline {
+    max-width: 30ch;
+  }
+}
+
 @media screen and (max-width: 768px) {
   .landing-motto-typing-effect {
     border-right: none; /* Remove the blinking cursor on small screens */
-  }
-
-  /* These two rules are global on purpose (every Button on the site): left as they were */
-  .btn-mobile {
-    display: block;
-    text-decoration: none;
-  }
-
-  .btn {
-    width: 100%;
   }
 
   .landing-btns .btn {

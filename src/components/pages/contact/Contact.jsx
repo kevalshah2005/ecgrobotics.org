@@ -13,7 +13,7 @@ const leadershipContacts = [
     { label: "Parent President:", email: "boardpresident@ecgrobotics.org" },
     { label: "Student President:", email: "studentpresident@ecgrobotics.org" },
     { label: "Student Vice President:", email: "studentvp@ecgrobotics.org" },
-    { label: "Student Treasurer:", email: "student-treasurer@ecgrobotics.org" },
+    { label: "Business Lead:", email: "student-treasurer@ecgrobotics.org" },
     { label: "Outreach:", email: "outreach@ecgrobotics.org" },
 ];
 
@@ -41,7 +41,7 @@ const Contact = () => (
                 Have a question or need more information? Reach out to us!
             </p>
         </header>
-        <div className="contact-info contact-grid">
+        <div className="contact-grid">
             <dl className="contact-general" data-aos="ecg-stagger">
                 <div className="contact-item">
                     <dt>Email:</dt>
@@ -53,6 +53,12 @@ const Contact = () => (
                     <dt>Instagram:</dt>
                     <dd>
                         <a className="ecg-ink" href="https://instagram.com/ecg.robotics" target="_blank" rel="noopener noreferrer">@ecg.robotics</a>
+                    </dd>
+                </div>
+                <div className="contact-item">
+                    <dt>Facebook:</dt>
+                    <dd>
+                        <a className="ecg-ink" href="https://www.facebook.com/ecgrobotics" target="_blank" rel="noopener noreferrer">ecgrobotics</a>
                     </dd>
                 </div>
                 <div className="contact-item">

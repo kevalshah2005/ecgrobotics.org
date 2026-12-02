@@ -8,7 +8,7 @@ function Footer() {
     return (
         <footer className="footer-container">
             <div className="footer-inner">
-                <h1 className="footer-title">Join Our Organization</h1>
+                <h2 className="footer-title">Join Our Organization</h2>
 
                 <div className="footer-brand">
                     <Link to="/" className="footer-logo">
@@ -19,16 +19,16 @@ function Footer() {
 
                 <div className="footer-join-grid">
                     <div className="footer-join-section">
-                        <h2>Students</h2>
+                        <h3>Students</h3>
                         <p>
-                            ECG Robotics welcomes students from across Guilford County, NC.
+                            ECG Robotics welcomes students from the Greater Triad Region in North Carolina.
                             Join Triple Strange, our FRC team, or one of our four FTC teams 
                             to <a href="/join">become a part of our club</a>.
                         </p>
                     </div>
 
                     <div className="footer-join-section">
-                        <h2>Adults</h2>
+                        <h3>Adults</h3>
                         <p>
                             ECG Robotics is student-led, but we rely on parents and mentors to
                             support and guide our students. Contact us 
@@ -37,7 +37,7 @@ function Footer() {
                     </div>
 
                     <div className="footer-join-section">
-                        <h2>Businesses</h2>
+                        <h3>Businesses</h3>
                         <p>
                             Building championship-winning robots is no small task. Your business can help inspire
                             the next generation of engineers and leaders. <a href="/sponsors">Learn more here</a>.
@@ -59,7 +59,7 @@ function Footer() {
                         className="social-icon-link"
                         aria-label="Instagram"
                     >
-                        <img src={instagramLogo} alt="Instagram" className="social-icon-img" />
+                        <img loading="lazy" decoding="async" src={instagramLogo} alt="Instagram" className="social-icon-img" />
                     </a>
                 </div>
             </div>

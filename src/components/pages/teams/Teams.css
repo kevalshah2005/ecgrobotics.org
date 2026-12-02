@@ -13,15 +13,15 @@
     margin-bottom: 0;
 }
 
-/* Closing line under the last row */
-.teams-sheet {
-    border-bottom: 1px solid var(--ecg-rule);
-}
-
-/* Program blocks follow each other with no gap; a full-width line separates them */
+/* Each program is its own block with a closing line, and open space before the next one */
 .teams-container .teams-section {
     margin-top: 0;
     padding-top: var(--ecg-space-4);
+    border-bottom: 1px solid var(--ecg-rule);
+}
+
+.teams-container .teams-section--frc {
+    margin-top: clamp(4rem, 9vh, 8rem);
 }
 
 .teams-container .teams-section > .ecg-section-title {
@@ -68,16 +68,26 @@
         padding-top: 0;
     }
 
+    /* Bigger logos than the shared row; the text keeps its size */
+    .teams-container .team-row {
+        grid-template-columns: 84px 5ch 1fr auto;
+    }
+
+    .teams-container .team-row-logo {
+        width: 84px;
+        height: 84px;
+    }
+
     /* The first row sits directly under the full-width line */
     .teams-container .team-row-item:first-child {
         border-top: 0;
     }
 
     /* Push the heading down so its first line is level with the middle of the first row
-       (row padding 0.75rem + half of the 60px logo, minus half of the heading's line) */
+       (row padding 0.75rem + half of the 84px logo, minus half of the heading's line) */
     .teams-container .teams-section > .ecg-section-title {
         margin-bottom: 0;
-        padding-top: calc(0.75rem + 30px - 0.54em);
+        padding-top: calc(0.75rem + 42px - 0.54em);
         padding-bottom: 0.75rem;
     }
 }

@@ -49,14 +49,10 @@
     padding-top: 0.6rem;
 }
 
-/* h2 used as a small label: body face, not the display heading treatment */
-.footer-join-section > h2 {
-    font-family: var(--ecg-font-body);
+.footer-join-section > h3 {
     font-size: 1.3rem;
     font-weight: 700;
-    letter-spacing: 0;
     line-height: 1.25;
-    text-wrap: wrap;
     margin-bottom: 0.25rem;
 }
 

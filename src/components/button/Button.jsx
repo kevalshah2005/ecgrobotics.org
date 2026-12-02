@@ -11,7 +11,8 @@ export const Button = ({children, type, onClick, buttonStyle, buttonSize, locati
 
     return (
         <Link to={location} className='btn-mobile'>
-            <button className={`glow-on-hover btn ${checkButtonStyle} ${checkButtonSize}`}
+            {/* the link is the only tab stop */}
+            <button tabIndex={-1} className={`glow-on-hover btn ${checkButtonStyle} ${checkButtonSize}`}
                 onClick={onClick}
                 type={type}
             >

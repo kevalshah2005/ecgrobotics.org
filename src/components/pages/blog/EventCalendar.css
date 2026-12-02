@@ -1,0 +1,4 @@
+/* Calendar section on the blog page. The calendar shares the edges of the page header and the timeline below. */
+.blog-calendar-section { margin-bottom: 64px; }
+.blogs-main .blog-calendar-section > h2,
+.blogs-main .blog-articles-title { margin-bottom: 14px; }

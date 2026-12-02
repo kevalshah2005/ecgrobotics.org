@@ -59,7 +59,6 @@
   --ecg-lh-body: 1.6;
 
   /* Spacing (1rem = 12px) */
-  --ecg-space-1: 0.5rem;  /* 6px  */
   --ecg-space-2: 1rem;    /* 12px */
   --ecg-space-3: 1.5rem;  /* 18px */
   --ecg-space-4: 2rem;    /* 24px */
@@ -128,6 +127,12 @@
 body {
   background: var(--main-bg-color);
   overflow-x: clip;
+}
+
+/* Not on the team-owned pages */
+.ecg-page--std,
+.footer-container,
+.navbar {
   -webkit-font-smoothing: antialiased;
 }
 
@@ -159,7 +164,6 @@ body {
     .landing-tagline,
     .about-us-header-container > h2,
     .sponsors-header-text > h2,
-    .footer-join-section > h2,
     .timeline-card-title)) {
   font-family: var(--ecg-font-display);
   font-weight: 700;
@@ -185,6 +189,9 @@ body {
 a {
   color: var(--link-color);
   font-size: inherit;
+}
+
+:where(.ecg-page--std, .footer-container, .navbar) a {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
@@ -216,11 +223,6 @@ b {
 
 :where(.ecg-page--bespoke) img:hover {
   transform: scale(1.15);
-}
-
-.container {
-  padding-left: 10%;
-  padding-right: 10%;
 }
 
 .btn img {
@@ -321,10 +323,6 @@ b {
 /* Rise: shorten AOS travel (its default is 100px) */
 body [data-aos="fade-up"] {
   transform: translate3d(0, 16px, 0);
-}
-
-body [data-aos="fade-down"] {
-  transform: translate3d(0, -12px, 0);
 }
 
 /* Line-up: data-aos="ecg-stagger" on the parent, direct children follow one another */
@@ -491,15 +489,10 @@ body [data-aos="fade-down"] {
   .nav-links::after,
   .team-row,
   .team-row *,
-  .timeline-card,
   :where(.ecg-page--std, .footer-container) a {
     transition: none !important;
   }
 
-  .timeline-item,
-  .timeline-stems,
-  .timeline-tick,
-  .timeline-axis::before,
   .scroll-arrow,
   .landing-motto-typing-effect {
     animation: none !important;

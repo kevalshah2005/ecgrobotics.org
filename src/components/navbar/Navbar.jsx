@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './Navbar.css'
 // Not rendered here; imported so Button.css keeps its early place in the stylesheet order
 import '../button/Button.css'
 import logo from '/assets/logo.webp'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 
 // Same breakpoint as the stylesheet
 const MOBILE_MAX = 960;
@@ -19,11 +19,35 @@ const LINKS = [
 ];
 
 const Navbar = () => {
-    const [click, setClick] = useState(false);
+    const [open, setOpen] = useState(false);
     const [visible, setVisible] = useState(false);
+    const menuButton = useRef(null);
+    const { key } = useLocation();
 
-    const handleClick = () => setClick(!click);
-    const closeMobileMenu = () => setClick(false);
+    // Any navigation closes the mobile menu: its links, the logo, Back and Forward
+    useEffect(() => setOpen(false), [key]);
+
+    // Escape closes it and hands focus back to the button
+    useEffect(() => {
+        if (!open) return;
+
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                setOpen(false);
+                menuButton.current.focus();
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [open]);
+
+    // Tabbing past the last link closes it, so focus never lands behind the sheet
+    const handleBlur = ({ currentTarget, relatedTarget }) => {
+        if (relatedTarget && !currentTarget.contains(relatedTarget)) {
+            setOpen(false);
+        }
+    };
 
     useEffect(() => {
         // Solid bar once the page has scrolled; transparent over the top of the page
@@ -32,44 +56,37 @@ const Navbar = () => {
         // The mobile menu only exists at narrow widths
         const handleResize = () => {
             if (window.innerWidth > MOBILE_MAX) {
-                setClick(false);
-            }
-        };
-
-        const handleKeyDown = (event) => {
-            if (event.key === 'Escape') {
-                setClick(false);
+                setOpen(false);
             }
         };
 
         handleScroll();
         window.addEventListener('scroll', handleScroll, { passive: true });
         window.addEventListener('resize', handleResize);
-        window.addEventListener('keydown', handleKeyDown);
 
         return () => {
             window.removeEventListener('scroll', handleScroll);
             window.removeEventListener('resize', handleResize);
-            window.removeEventListener('keydown', handleKeyDown);
         };
     }, []);
 
     return (
-        <nav className={`navbar ${visible ? 'visible' : 'hidden'} ${click ? 'menu-open' : ''}`}>
-            <Link to='/' className='navbar-logo' onClick={closeMobileMenu}>
+        <nav className={`navbar ${visible ? 'visible' : 'hidden'} ${open ? 'menu-open' : ''}`} onBlur={handleBlur}>
+            <Link to='/' className='navbar-logo'>
                 <img src={logo} alt="Logo" className='logo' />
             </Link>
             <button
+                ref={menuButton}
                 type='button'
                 className='menu-icon'
-                onClick={handleClick}
-                aria-label={click ? 'Close menu' : 'Open menu'}
-                aria-expanded={click}
+                onClick={() => setOpen(!open)}
+                aria-label={open ? 'Close menu' : 'Open menu'}
+                aria-expanded={open}
                 aria-controls='nav-menu'
             >
-                <i className={click ? 'fas fa-times' : 'fas fa-bars'} aria-hidden='true' />
+                <i className={open ? 'fas fa-times' : 'fas fa-bars'} aria-hidden='true' />
             </button>
-            <ul id='nav-menu' className={click ? 'nav-menu active' : 'nav-menu'}>
+            <ul id='nav-menu' className={open ? 'nav-menu active' : 'nav-menu'}>
                 {LINKS.map(({ to, label, end }) => (
                     <li className='nav-item' key={to}>
                         {/* Styled by aria-current, not NavLink's "active" class:
@@ -78,7 +95,6 @@ const Navbar = () => {
                             to={to}
                             end={end}
                             className={() => 'nav-links'}
-                            onClick={closeMobileMenu}
                         >
                             {label}
                         </NavLink>

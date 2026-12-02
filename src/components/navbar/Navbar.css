@@ -33,14 +33,14 @@
   flex: none;
 }
 
-/* 120px wide is 67.5px tall (16:9 file). The artwork has transparent padding
-   baked in, so the negative margins keep the row at 64px and put the artwork,
-   not the padding, on the shell edge. */
+/* 104px wide is 58.5px tall (16:9 file), which leaves about 7px above and below the
+   artwork. The file has transparent padding baked in, so the negative margin puts the
+   artwork, not the padding, on the shell edge. */
 .logo {
   display: block;
-  width: 120px;
+  width: 104px;
   height: auto;
-  margin: -2px 0 -2px -6px;
+  margin: 2.5px 0 2.5px -5px;
 }
 
 .nav-menu {

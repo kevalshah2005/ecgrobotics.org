@@ -70,7 +70,7 @@
     color: var(--main-text-color);
 }
 
-/* Photo strips. Same footprint as before (they used to be 90% of an 80%-wide column). */
+/* Photo strips, as wide as the shell */
 .about-us-container .about-us-gallery {
     margin-top: var(--ecg-space-5);
 }
@@ -80,7 +80,7 @@
 }
 
 .about-us-container .about-us-gallery .gallery {
-    width: min(100%, 70vw, 1188px);
+    width: 100%;
     margin-top: 0;
     margin-bottom: 0;
 }
@@ -105,6 +105,11 @@
 
     .about-us-container .about-us-intro > p {
         grid-column: 2;
+    }
+
+    /* Heading and first line of text share a baseline */
+    .about-us-container .ecg-section--hang {
+        align-items: baseline;
     }
 }
 

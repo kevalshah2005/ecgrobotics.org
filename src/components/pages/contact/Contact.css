@@ -39,7 +39,7 @@
   overflow-wrap: anywhere;
 }
 
-/* --- left: email, instagram, mailing address ----------------------------- */
+/* --- left: email, instagram, facebook, mailing address ------------------- */
 
 .contact-general {
   --contact-wait: 150ms;
@@ -97,8 +97,10 @@
 /* --- breakpoints ---------------------------------------------------------- */
 
 @media (min-width: 1024px) {
+  /* same two columns as .ecg-section--hang (index.css) */
   .contact-grid {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--ecg-space-5);
   }
 
   /* everything is on screen at once here, so the groups cascade */
@@ -111,15 +113,30 @@
   }
 }
 
-/* tablet: the three general details share one line above the directory */
+/* tablet: the four general details sit two by two above the directory */
 @media (min-width: 700px) and (max-width: 1023.98px) {
   .contact-general {
-    grid-template-columns: auto auto minmax(0, 1fr);
-    column-gap: var(--ecg-space-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--ecg-space-5);
   }
 }
 
-@media (max-width: 700px) {
+/* phone: tighter, with Instagram and Facebook side by side */
+@media (max-width: 699.98px) {
+  .contact-grid,
+  .contact-directory {
+    gap: var(--ecg-space-5);
+  }
+
+  .contact-general {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ecg-space-3);
+  }
+
+  .contact-general > :is(:first-child, :last-child) {
+    grid-column: 1 / -1;
+  }
+
   .contact-grid dd {
     font-size: var(--font-sm); /* 14.4px, same as before */
   }

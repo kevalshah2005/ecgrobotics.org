@@ -11,7 +11,8 @@ function CardItem(props) {
   const content = (
     <>
       <figure className="cards-item-pic-wrap">
-        <img src={props.src} alt="Card Image" className="cards-item-img" style={imgStyle}/>
+        {/* empty alt: the title is printed right below */}
+        <img src={props.src} alt="" className="cards-item-img" style={imgStyle}/>
       </figure>
       <div className="cards-item-info">
         {props.number && <h1 className="cards-item-number">{props.number}</h1>}
@@ -35,7 +36,11 @@ function CardItem(props) {
 
   return (
     <div className="cards-item" style={cardItemStyle}>
-      {props.path ? (
+      {/^https?:/.test(props.path) ? (
+        <a className="cards-item-link" href={props.path} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+          {content}
+        </a>
+      ) : props.path ? (
         <Link className="cards-item-link" to={props.path} style={linkStyle}>
           {content}
         </Link>

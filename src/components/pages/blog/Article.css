@@ -72,13 +72,12 @@
 }
 
 /* Photos sit on the text's left edge at their own proportions. The width cap
-   never lets one exceed the size it had before (60% of the window, 300px on
-   phones); the height cap stops portrait shots from filling the whole screen. */
+   keeps one to 60% of the window (phones: the whole column); the height cap stops portrait shots from filling the whole screen. */
 .Article-image {
     display: block;
     width: auto;
     height: auto;
-    max-width: min(100%, max(300px, 60vw));
+    max-width: min(100%, 60vw);
     max-height: 540px;
     margin-top: 0.5rem;
     border-radius: var(--ecg-radius);
@@ -93,7 +92,7 @@
 }
 
 .Article-caption {
-    max-width: min(100%, max(300px, 60vw), var(--ecg-measure-narrow));
+    max-width: min(100%, 60vw, var(--ecg-measure-narrow));
     margin: 0.6667rem 0 var(--ecg-space-4);
 }
 
@@ -102,6 +101,11 @@
     .Article-body p {
         font-size: 1.375rem; /* 16.5px */
         line-height: 1.65;
+    }
+
+    .Article-image,
+    .Article-caption {
+        max-width: 100%;
     }
 }
 

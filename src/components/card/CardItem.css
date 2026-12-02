@@ -65,11 +65,6 @@
     overflow: hidden;
 }
 
-.fade-img {
-    animation-name: fade-img;
-    animation-duration: 2s;
-}
-
 .cards-item-img {
     position: absolute;
     top: 0;
@@ -132,18 +127,6 @@
     /* Ensure description is centered */
     word-wrap: break-word;
     /* Ensure the description text wraps if it's too long */
-}
-
-@media only screen and (min-width: 1200px) {
-    .content-blog-container {
-        width: 84%;
-    }
-}
-
-@media only screen and (min-width: 1024px) {
-    .cards-items {
-        display: flex;
-    }
 }
 
 @media only screen and (max-width: 1024px) {

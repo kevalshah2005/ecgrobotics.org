@@ -1,18 +1,13 @@
 import React from 'react'
 import './Description.css'
 import overviewImage from '/assets/731_2019bot.webp'
-import ftcImage from '/assets/731_2023bot.webp'
+import ftcImage from '/assets/731_2023bot-1000.webp'
 import frcImage from '/assets/1533_2023bot.webp'
-import TeamRow, { TeamRoster } from '../../../teamRow/TeamRow'
-import logo731 from '/assets/logo731.webp'
-import logo5795 from '/assets/logo5795.webp'
-import logo6183 from '/assets/logo6183.webp'
-import logo10195 from '/assets/logo10195.webp'
-import logo1533 from '/assets/logo1533.webp'
-import "aos/dist/aos.css";
+import TeamRoster from '../../../teamRow/TeamRow'
+import { FTC_TEAMS, FRC_TEAMS } from '../../../teamRow/teams'
 
 // Everything below the video, on one column (.ecg-shell) split in two from 1024px:
-// a narrow left margin that carries the headings and photos, and a wide right
+// a left column that carries the headings and photos, and a wide right
 // column where every paragraph and team list starts on the same vertical line.
 // Reveal order follows reading order: hairline, heading, paragraph, then the
 // photo opens while the team rows line up beside it.
@@ -21,11 +16,11 @@ function Description() {
     <div className='description-container ecg-shell'>
       <section className='home-overview home-grid'>
         <div className='home-text ecg-prose' data-aos="fade-up">
-          <p className='ecg-lead'>ECG Robotics is a student-led, non-profit robotics club based in Greensboro, NC. Our teams compete in the FIRST Tech Challenge and FIRST Robotics Competition and welcome students from all over Guilford County.</p>
+          <p className='ecg-lead'>ECG Robotics is a student-led, non-profit robotics club based in Greensboro, NC. Our teams compete in the FIRST Tech Challenge and FIRST Robotics Competition and welcome students from all over the Greater Triad Region.</p>
           <p>We inspire students locally, nationally, and internationally to learn about STEM through our award-winning outreach initiatives.</p>
         </div>
         <figure className='home-figure' data-aos="ecg-plate" data-aos-duration="800" data-aos-delay="100">
-          <img src={overviewImage} alt='' width='1999' height='1500' />
+          <img src={overviewImage} alt='' loading='lazy' decoding='async' width='1999' height='1500' />
         </figure>
       </section>
 
@@ -37,16 +32,11 @@ function Description() {
           </p>
         </div>
         <figure className='home-figure' data-aos="ecg-plate" data-aos-duration="800">
-          <img src={ftcImage} alt='' width='4096' height='2033' />
+          <img src={ftcImage} alt='' loading='lazy' decoding='async' width='1000' height='496' />
         </figure>
         <div className='home-teams'>
           <h3 className='home-roster-title' data-aos="fade-up">Check out our teams here!</h3>
-          <TeamRoster>
-            <TeamRow src={logo731} number='731' title='Wannabee Strange' path='/ftc731' />
-            <TeamRow src={logo5795} number='5795' title='Back to the Drawing Board' path='/ftc5795' />
-            <TeamRow src={logo6183} number='6183' title='Triple Paradox' path='/ftc6183' />
-            <TeamRow src={logo10195} number='10195' title='Night Owls' path='/ftc10195' />
-          </TeamRoster>
+          <TeamRoster teams={FTC_TEAMS} />
         </div>
       </section>
 
@@ -57,13 +47,11 @@ function Description() {
           </p>
         </div>
         <figure className='home-figure' data-aos="ecg-plate" data-aos-duration="800">
-          <img src={frcImage} alt='' width='1845' height='1038' />
+          <img src={frcImage} alt='' loading='lazy' decoding='async' width='1845' height='1038' />
         </figure>
         <div className='home-teams'>
           <h3 className='home-roster-title' data-aos="fade-up">Check out our team here!</h3>
-          <TeamRoster>
-            <TeamRow src={logo1533} number='1533' title='Triple Strange' path='/frc1533' accent='var(--light-blue)' />
-          </TeamRoster>
+          <TeamRoster teams={FRC_TEAMS} />
         </div>
       </section>
     </div>

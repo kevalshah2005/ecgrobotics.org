@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import '../../../../App.css';
 import './Landing.css';
 import rightArrow from '/assets/rightArrow.png';
 import landingVideo_mp4 from '/assets/landingVideo.mp4';
 import landingVideo_webm from '/assets/landingVideo.webm';
 import { Button } from '../../../button/Button';
 import TypingEffect from '../../../typingEffect/TypingEffect';
-import "aos/dist/aos.css";
 
 function Landing() {
   const [loaded, setLoaded] = useState(false);
@@ -67,10 +65,10 @@ function Landing() {
           />
         </p>
         <div className='landing-btns ecg-enter' style={{ '--ecg-i': 3 }}>
-          <Button className='btn' buttonStyle='btn--primary' buttonSize='btn--large' location='/about'>
+          <Button buttonStyle='btn--primary' buttonSize='btn--large' location='/about'>
             Learn more <img src={rightArrow} alt="" />
           </Button>
-          <Button className='btn' buttonStyle='btn--primary' buttonSize='btn--large' location='/join'>
+          <Button buttonStyle='btn--primary' buttonSize='btn--large' location='/join'>
             Join <img src={rightArrow} alt="" />
           </Button>
         </div>
