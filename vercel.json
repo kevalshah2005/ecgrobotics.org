@@ -1,3 +1,9 @@
 {
-    "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+    "rewrites": [
+        {
+            "source": "/calendar.ics",
+            "destination": "https://calendar.google.com/calendar/ical/c_8daaa49f80e72ae13ce1d37446637f2628f79e05e95f70b1a4a6c43af391ecf5%40group.calendar.google.com/public/basic.ics"
+        },
+        { "source": "/(.*)", "destination": "/index.html" }
+    ]
 }

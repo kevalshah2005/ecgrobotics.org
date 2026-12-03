@@ -1,0 +1,3 @@
+/* Calendar section on the blog page */
+.blog-calendar-section { width: min(1200px, 90%); margin: 30px auto 40px; }
+.blog-calendar-section > h2 { margin-bottom: 14px; text-align: left; font-size: 30px; }

@@ -1,0 +1,100 @@
+/* Month calendar laid out like Google Calendar, in the site's fonts. Reminder: 1rem = 12px here. */
+.mc {
+  --mc-side: clamp(12px, 1.6vw, 24px);
+  padding: 16px var(--mc-side) var(--mc-side); border-radius: 14px; text-align: left;
+  background: var(--mc-frame); color: var(--mc-ink);
+  --mc-frame: #efe7d8; --mc-sheet: #fffdf8; --mc-ink: #1d1b18; --mc-soft: #635d53; --mc-line: #ddd3c0;
+  --mc-hover: #f5eee1; --mc-accent: #ff852b; --mc-on-accent: #1d1b18; --mc-dot: #0059b3; --mc-link: #0059b3;
+}
+.mc button { cursor: pointer; }
+div.mc p { margin-bottom: 0; }
+.mc button:focus-visible, .mc a:focus-visible { outline: 2px solid var(--mc-link); outline-offset: 1px; }
+
+.mc-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; }
+.mc-today {
+  height: 40px; padding: 0 20px; margin-right: 10px; border: 1px solid var(--mc-soft); border-radius: 20px;
+  background: none; color: inherit; font-size: 15px; font-weight: 600; transition: background-color 140ms ease;
+}
+.mc-arrow {
+  width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: inherit;
+  font-size: 28px; line-height: 34px; transition: background-color 140ms ease;
+}
+.mc-today:hover, .mc-arrow:hover { background: var(--mc-line); }
+.blogs-main .mc-month, .mc .mc-month { margin-left: 8px; font-size: 22px; font-weight: 500; color: var(--mc-ink); }
+.mc .mc-link { margin-left: auto; font-size: 14px; color: var(--mc-link); }
+.mc .mc-note { margin-left: 8px; font-size: 14px; line-height: 1.3; color: var(--mc-ink); }
+
+.mc-board { position: relative; border: 1px solid var(--mc-line); border-radius: 12px; background: var(--mc-sheet); }
+.mc-dows { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.mc-dows span { padding: 10px 0 2px; text-align: center; font-size: 13px; font-weight: 600; color: var(--mc-soft); text-transform: uppercase; }
+.mc-week {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: 40px repeat(5, 25px) 6px; /* 5 is LINES in MonthCalendar.jsx */
+  border-top: 1px solid var(--mc-line);
+}
+.mc-dows + .mc-week { border-top: 0; }
+.mc-day {
+  grid-row: 1 / -1; display: flex; flex-direction: column; align-items: center; padding: 6px 0 0;
+  border: 0; border-left: 1px solid var(--mc-line); background: none; color: var(--mc-ink); transition: background-color 140ms ease;
+}
+.mc-day:first-child { border-left: 0; }
+.mc-day:hover { background: var(--mc-hover); }
+.mc-num { min-width: 28px; height: 28px; line-height: 28px; border-radius: 14px; text-align: center; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mc-day.is-other .mc-num { color: var(--mc-soft); font-weight: 400; }
+.mc-day.is-today .mc-num { background: var(--mc-accent); color: var(--mc-on-accent); font-weight: 700; }
+.mc-dots { display: none; }
+
+.mc-event {
+  z-index: 1; display: flex; align-items: center; gap: 6px; min-width: 0; height: 22px; margin: 0 4px 0 5px; padding: 0 7px;
+  border: 0; border-radius: 5px; background: none; color: var(--mc-ink); text-align: left; transition: background-color 140ms ease;
+}
+.mc-event:hover { background: var(--mc-line); }
+.mc-event i, .mc-dots i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--mc-dot); }
+.mc-time { flex: none; font-size: 13px; line-height: 22px; }
+.mc-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 22px; font-weight: 600; }
+.mc-event.is-bar { background: var(--mc-accent); color: var(--mc-on-accent); }
+.mc-event.is-bar:hover { background: #ffa463; }
+.mc-event.is-cont { margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.mc-event.is-cut { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.mc-more {
+  z-index: 1; height: 22px; margin: 0 4px 0 5px; padding: 0 7px; border: 0; border-radius: 5px; background: none;
+  color: var(--mc-ink); text-align: left; font-size: 13px; font-weight: 600;
+}
+.mc-more:hover { background: var(--mc-line); }
+
+.mc-popup {
+  position: absolute; z-index: 5; width: min(360px, calc(100% - 16px)); max-height: 440px; overflow-y: auto;
+  padding: 18px 20px; border-radius: 12px; background: var(--mc-sheet); border: 1px solid var(--mc-line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32); outline: none;
+}
+.mc-close { position: sticky; float: right; top: 0; width: 32px; height: 32px; margin: -6px -8px 0 8px; border: 0; border-radius: 50%; background: none; color: var(--mc-soft); font-size: 24px; line-height: 28px; }
+.mc-close:hover { background: var(--mc-line); }
+.mc .mc-popup-day { margin-bottom: 6px; font-size: 18px; font-weight: 600; color: var(--mc-ink); }
+.mc-detail + .mc-detail { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--mc-line); }
+.mc .mc-detail p { font-size: 14px; line-height: 1.5; color: var(--mc-soft); overflow-wrap: anywhere; }
+.mc .mc-detail .mc-detail-title { font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--mc-ink); }
+.mc .mc-detail .mc-detail-text { margin-top: 4px; color: var(--mc-ink); white-space: pre-line; }
+.mc-list { display: none; }
+
+/* Phones: marks in the days, the picked day's events underneath */
+@media (max-width: 700px) {
+  .mc { padding: 12px; }
+  .mc-bar { flex-wrap: wrap; gap: 2px; }
+  .mc-today { height: 36px; padding: 0 12px; margin-right: 2px; font-size: 14px; }
+  .mc-arrow { width: 34px; height: 36px; }
+  .mc .mc-month { flex: 1 0 calc(100% - 200px); margin-left: 4px; font-size: 17px; } /* fills the first line */
+  .mc .mc-link { margin: 6px 0 0 2px; }
+  .mc .mc-note { order: 1; margin: 6px 0 0 auto; font-size: 13px; line-height: 1.2; }
+  .mc-week { grid-template-rows: 54px; }
+  .mc-dows span { font-size: 11px; }
+  .mc-event, .mc-more, .mc-popup { display: none; }
+  .mc-day { gap: 3px; }
+  .mc-dots { display: flex; gap: 2px; height: 6px; }
+  .mc-dots i { width: 6px; height: 6px; }
+  .mc-day.is-picked { background: var(--mc-line); }
+  .mc-list { display: block; margin-top: 12px; padding: 16px; border: 1px solid var(--mc-line); border-radius: 12px; background: var(--mc-sheet); }
+  .mc .mc-none { font-size: 15px; color: var(--mc-soft); }
+}
+/* Narrow tablets: the note gives way, so the bar keeps its height while events load */
+@media (min-width: 701px) and (max-width: 767px) { .mc-bar > :not(.mc-note) { flex: none; white-space: nowrap; } }
+@media (prefers-reduced-motion: reduce) { .mc button { transition: none; } }
