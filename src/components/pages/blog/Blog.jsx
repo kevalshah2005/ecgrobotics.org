@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './Blog.css'
+import EventCalendar from './EventCalendar'
 
 import logo731 from '/assets/logo731.webp'
 import logo5795 from '/assets/logo5795.webp'
@@ -100,6 +101,11 @@ export default function Blog() {
       <p className = "blogs-text">
         This is where you can find blogs from ECG Robotics, FTC 731, 5795, 6183, 10195, and FRC 1533.
       </p>
+
+      <section className="blog-calendar-section" aria-labelledby="calendar-title">
+        <h2 id="calendar-title">Calendar</h2>
+        <EventCalendar />
+      </section>
 
       <div className="blogs-container">
         {posts.length === 0 ? (
