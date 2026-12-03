@@ -13,6 +13,7 @@
  *    team: [{ name, roles: [], group: 'leadership' | 'member', rookie }]
  *    outreach: [{ title, dates, category, image, images, summary, details, reach }]
  *    gallery: [{ title: 'Album name', photos: [{ src, caption }] }]  → Photos tab
+ *    summary, highlights: [string], extraStats: [{ value, label }], mentoring: [{ program, number, name, focus }]
  *
  *  Old-season robot photos: drop the image in /public/assets/FTC10195/
  *  and add it to that season's robot.photos.
@@ -63,7 +64,49 @@ const seasons = [
     logo: '/assets/FTC10195/DecodeLogo.webp',
     teamPhoto: '/assets/10195_2025teampic.webp',
     teamPhotoCaption: 'The 2025–26 Night Owls',
+    /* Season details below come from the team's 2025–26 engineering notebook (Superhuman/Coda doc). */
+    summary:
+      'DECODE was a shooting game, and we built two robots for it. V1 sorted balls with a color-sensing spindexer and aimed with a tracking turret. After a rough first scrimmage we rebuilt from scratch: V2 is lighter and smaller, and its sorting never slows down intaking or shooting. V2 went on to win the Southeast Guilford qualifier as the #1 seed and take home the Inspire Award. Off the field, we kept growing our outreach locally and around the world through our Five Rings project.',
+    highlights: [
+      'Won Southeast Guilford Qualifier 2 as the #1-ranked alliance captain (with FTC 9990), plus the Inspire Award',
+      'Innovate Award at the Pinnacle Classical Academy Qualifier and 2nd place Control Award at the NC State Championship',
+      'Presented the camera vision and wiring workshops at the DECODE kickoff (camera vision with FTC 5795)',
+      '2nd place at Robot in 5 Weeks, a robot built by our new and rookie members, plus a spot in the top-four exhibition match',
+      'Ran an online CAD camp for a school in India as part of Five Rings, our plan to bring STEM programs to all five continents',
+      'Interviewed by WCNC news while demoing our tennis-ball shooter at the STEAM Expo',
+    ],
+    extraStats: [
+      { value: '30,557', label: 'People reached' },
+      { value: '195', label: 'Outreach hours' },
+    ],
+    competitions: [
+      { title: 'Robot in 5 Weeks', date: '2025-10-11', result: '2nd place · top-four exhibition match' },
+      { title: 'Elon Scrimmage', date: '2026-01-03', location: 'Elon, NC', result: '14th · led to our V2 redesign' },
+      { title: 'Pinnacle Classical Academy Qualifier', date: '2026-02-07', location: 'Shelby, NC', result: 'Ranked 10th of 20 · playoffs with FTC 731 · Innovate Award' },
+      { title: 'Southeast Guilford Qualifier 2', date: '2026-02-15', location: 'Greensboro, NC', result: 'Ranked 1st of 26 · Winning Alliance Captain with FTC 9990 · Inspire Award' },
+      { title: 'NC State Championship', date: '2026-02-22', location: 'NC A&T State University, Greensboro', result: 'Control Award 2nd place' },
+      // Results from ftcscout.org (team 10195, 2025 season)
+    ],
+    mentoring: [
+      { program: 'FTC', number: '9990', name: 'RoboVikings', focus: 'Programming' },
+      { program: 'FTC', number: '24146', name: 'STEMTrons', focus: 'CAD' },
+      { program: 'FTC', number: '731', name: 'Wannabee Strange', focus: 'CAD and programming' },
+      { program: 'FTC', number: '6183', name: 'Thunderducks', focus: 'Programming' },
+      { program: 'FTC', number: '3391', name: 'Grimsley' },
+      { program: 'FTC', number: '23461', name: 'Isotech', focus: 'Boston, MA' },
+      { program: 'FLL', number: '67741', name: 'Mechanical Masters' },
+      { program: 'FLL', number: '6761', name: 'Burning Bricks' },
+      { program: 'FLL', number: '9657', name: 'RoboPuggles', focus: 'Greensboro Science Center · 27+ hours' },
+    ],
     robot: {
+      description:
+        'We went through two competition robots this season. V1 put everything into sorting; V2 kept the sorting but made it fast, so we can intake three balls in one go and fire three in quick succession.',
+      subsystems: [
+        { name: 'Spindexer (V1)', description: 'A rotating indexer with color sensors, synced to the intake, so balls are sorted as they come in.' },
+        { name: 'Turret + shooter', description: 'A tracking turret keeps the shooter aimed at the goal, and a kicker feeds sorted balls into it.' },
+        { name: 'Autonomous', description: 'Pedro Pathing with localization. V1 ran a far-zone auto; V2 runs a 12-ball autonomous.' },
+        { name: 'V2 redesign', description: 'Lighter and smaller, with a CNC-cut drivetrain. Sorting stays out of the way of intake and outtake.' },
+      ],
       photos: [
         { src: G + 'states-robot-field.jpg', caption: 'Our DECODE robot on the field at the NC State Championship' },
         { src: G + 'qual-robot.jpg', caption: 'Competing at a qualifier' },
@@ -80,7 +123,10 @@ const seasons = [
       { title: 'Kickoff', photos: ['kickoff-presenting', 'kickoff-demo', 'kickoff-audience', 'kickoff-lunch'].map(ph) },
     ],
     awards: [
-      // TODO: add DECODE awards, e.g. ['Sanford Qualifier', 'Inspire Award Winner'],
+      ['Pinnacle Classical Academy Qualifier', 'Innovate Award Winner'],
+      ['Southeast Guilford Qualifier 2', 'Inspire Award Winner'],
+      ['Southeast Guilford Qualifier 2', 'Winning Alliance Captain'],
+      ['NC State Championship', 'Control Award 2nd Place'],
     ],
     team: fromLegacy(
       ['Shanmukh Malyala', 'Ethan Kim', 'Hashini Karthik', 'Nikhil Nataraju', 'Gunjan Verma', 'Altijani Ahmed', 'Aiden Li ✨ROOKIE✨', 'Samarth Vejju', 'Aryan Khowala', 'Ishanvi Golla', 'Samit Sinha', 'Namita Chaudhary', 'Atharva Gupta ✨ROOKIE✨', 'Ved Jha ✨ROOKIE✨', 'Jessie Stinson ✨ROOKIE✨'],
@@ -170,44 +216,6 @@ const seasons = [
           'These girls were able to not only see the robot but use the robot and get hands on experience',
         ],
       },
-    ],
-  },
-  {
-    id: 'CENTERSTAGE',
-    name: 'CENTERSTAGE',
-    years: '2023–2024',
-    robot: { photos: [] }, // TODO: add a robot photo
-    awards: [
-      ['Southern Guilford Qualifier', 'Motivate Award Winner'],
-      ['Sanford Qualifier', 'Connect Award Winner'],
-      ['NC State Championship', 'Motivate Award'],
-    ],
-  },
-  {
-    id: 'POWERPLAY',
-    name: 'POWERPLAY',
-    years: '2022–2023',
-    robot: { photos: [] }, // TODO: add a robot photo
-    awards: [['Smithfield Qualifier', 'Connect Award Winner']],
-  },
-  {
-    id: 'FREIGHTFRENZY',
-    name: 'FREIGHT FRENZY',
-    years: '2021–2022',
-    robot: { photos: [] }, // TODO: add a robot photo
-    awards: [
-      ['Sanford Qualifier', 'Connect Award Winner'],
-      ['Remote 4 Qualifier', 'Control Award Winner & Inspire Award 3rd Place'],
-    ],
-  },
-  {
-    id: 'ULTIMATEGOAL',
-    name: 'ULTIMATE GOAL',
-    years: '2020–2021',
-    robot: { photos: [] }, // TODO: add a robot photo
-    awards: [
-      ['NC FTC 2 Qualifier', 'Motivate Award Winner & Inspire Award 3rd Place'],
-      ['NC FTC 9 Qualifier', 'Inspire Award Winner'],
     ],
   },
 ];

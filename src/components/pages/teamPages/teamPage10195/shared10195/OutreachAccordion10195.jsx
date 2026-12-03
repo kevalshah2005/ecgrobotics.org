@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import './Shared10195.css';
 
 /* Parse 'YYYY-MM-DD' as a local date (avoids off-by-one from UTC parsing). */
@@ -21,34 +21,12 @@ const startOfToday = () => {
  */
 const OutreachAccordion10195 = ({ events, defaultOpen = null }) => {
   const [open, setOpen] = useState(defaultOpen);
-  const categories = useMemo(
-    () => ['All', ...new Set(events.map((e) => e.category).filter(Boolean))],
-    [events]
-  );
-  const [filter, setFilter] = useState('All');
   const today = startOfToday();
 
-  const shown = events
-    .map((e, i) => ({ ...e, _i: i }))
-    .filter((e) => filter === 'All' || e.category === filter);
+  const shown = events.map((e, i) => ({ ...e, _i: i }));
 
   return (
     <div className="oa-10195">
-      {categories.length > 2 && (
-        <div className="oa-filters-10195" role="group" aria-label="Filter outreach by category">
-          {categories.map((c) => (
-            <button
-              key={c}
-              type="button"
-              className={`oa-chip-10195${filter === c ? ' is-active' : ''}`}
-              onClick={() => setFilter(c)}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-      )}
-
       {shown.map((e) => {
         const isOpen = open === e._i;
         const dates = e.dates || [];
@@ -88,11 +66,7 @@ const OutreachAccordion10195 = ({ events, defaultOpen = null }) => {
               </span>
               <span className="oa-badges-10195">
                 {e.category && <span className="oa-badge-10195">{e.category}</span>}
-                {dates.length > 0 && (
-                  <span className={`oa-badge-10195 ${upcoming ? 'is-upcoming' : 'is-done'}`}>
-                    {upcoming ? 'Upcoming' : 'Completed'}
-                  </span>
-                )}
+                {upcoming && <span className="oa-badge-10195 is-upcoming">Upcoming</span>}
               </span>
               <span className="oa-chevron-10195" aria-hidden="true">▾</span>
             </button>

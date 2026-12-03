@@ -1,12 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './TeamPage10195.css';
 import './shared10195/Shared10195.css';
 
 import seasons from './seasons10195';
 import SeasonView10195 from './shared10195/SeasonView10195';
 
-import teamLogo from '/assets/logo10195.webp';
-import AutoSixSamp from '/assets/FTC10195/AutoSixSamp.mp4';
+// Team logo (Instagram profile version), rebuilt at full size from the owl in NightOwlsWebsiteLogoTemp.png
+const wordmark = '/assets/FTC10195/NightOwlsLogo.png';
+const BG_VIDEO = '/videos/video-5.mp4';
 import youtubeLogo from '/assets/YoutubeLogo.webp';
 import instagramLogo from '/assets/InstagramLogo.webp';
 import gmailLogo from '/assets/GmailLogo.png';
@@ -21,46 +22,37 @@ const socials = [
 
 const TeamPage10195 = () => {
   const [activeId, setActiveId] = useState(current.id);
+  // At the very top only the logo shows; everything else fades in once you scroll.
+  const [atTop, setAtTop] = useState(true);
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const active = seasons.find((s) => s.id === activeId) || current;
 
   const facts = [
     { value: '2015', label: 'Founded' },
     { value: current.team?.length || '—', label: 'Members' },
     { value: '3', label: 'High schools' },
-    { value: seasons.reduce((n, s) => n + (s.awards?.length || 0), 0), label: 'Awards since 2020' },
+    { value: seasons.reduce((n, s) => n + (s.awards?.length || 0), 0), label: 'Recent awards' },
   ];
 
   return (
-    <div className="owls-10195">
+    <div className={`owls-10195${atTop ? ' is-at-top' : ''}`}>
       <div className="video-background-10195">
         <video autoPlay muted loop playsInline className="video-10195">
-          <source src={AutoSixSamp} type="video/mp4" />
+          <source src={BG_VIDEO} type="video/mp4" />
         </video>
         <div className="overlay-10195" />
       </div>
 
       {/* ── Hero ── */}
       <section className="owls-hero-10195">
-        <img src={teamLogo} alt="Night Owls 10195 logo" className="owls-logo-10195" />
-        <div className="owls-hero-text-10195">
-          <span className="owls-kicker-10195">FIRST Tech Challenge · Team 10195</span>
-          <h1 className="owls-title-10195">Night Owls</h1>
-          <p className="owls-sub-10195">Greensboro, NC · ECG Robotics</p>
-          <div className="owls-socials-10195">
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                className="owls-social-10195"
-                target={s.href.startsWith('http') ? '_blank' : undefined}
-                rel="noopener noreferrer"
-              >
-                <img src={s.icon} alt="" />
-                <span>{s.label}</span>
-              </a>
-            ))}
-          </div>
-        </div>
+        <h1 className="owls-title-10195">
+          <img src={wordmark} alt="Night Owls · FTC Team 10195" className="owls-logo-10195" />
+        </h1>
       </section>
 
       <div className="owls-facts-10195">
@@ -70,6 +62,24 @@ const TeamPage10195 = () => {
             <span>{f.label}</span>
           </div>
         ))}
+        <div className="owls-fact-10195 owls-follow-10195">
+          <span>Follow us</span>
+          <div className="owls-socials-10195">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                className="owls-social-10195"
+                target={s.href.startsWith('http') ? '_blank' : undefined}
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                title={s.label}
+              >
+                <img src={s.icon} alt="" />
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* ── Team photo + about ── */}

@@ -120,7 +120,12 @@ const PhotosTab = ({ albums }) => {
               const i = n++;
               return (
                 <button key={p.src} type="button" className="gal-thumb-10195" onClick={() => setOpen(i)} aria-label={`Open photo: ${p.caption || a.title}`}>
-                  <img src={p.src} alt={p.caption || a.title} loading="lazy" />
+                  <img
+                    src={p.src}
+                    alt={p.caption || a.title}
+                    loading="lazy"
+                    onError={(e) => { e.currentTarget.parentElement.hidden = true; }}
+                  />
                 </button>
               );
             })}
@@ -153,7 +158,7 @@ const SeasonView10195 = ({ season, excludePhoto }) => {
   const tabs = [
     { key: 'OVERVIEW', label: 'Overview', show: true },
     { key: 'TEAM', label: `Team (${team.length})`, show: team.length > 0 },
-    { key: 'ROBOT', label: 'Robot', show: !!(robot.custom || robot.showCad || robotPhotos.length > 1) },
+    { key: 'ROBOT', label: 'Robot', show: !!(robot.custom || robot.showCad || robot.description || robotPhotos.length > 1) },
     { key: 'OUTREACH', label: `Outreach (${outreach.length})`, show: outreach.length > 0 },
     { key: 'COMPETITIONS', label: 'Competitions', show: competitions.length > 0 },
     { key: 'PHOTOS', label: `Photos (${photoCount})`, show: photoCount > 0 },
@@ -163,13 +168,17 @@ const SeasonView10195 = ({ season, excludePhoto }) => {
   useEffect(() => setTab('OVERVIEW'), [season.id]);
 
   const nextComp = competitions.filter((c) => daysUntil(c.date) >= 0).sort(byDate)[0];
+
   const visits = outreach.reduce((n, e) => n + (e.dates?.length || 1), 0);
   const stats = [
     team.length > 0 && { value: team.length, label: 'Members' },
     outreach.length > 0 && { value: visits, label: 'Outreach events' },
     awards.length > 0 && { value: awards.length, label: awards.length === 1 ? 'Award' : 'Awards' },
     nextComp && { value: daysUntil(nextComp.date), label: `Days to ${formatDate10195(nextComp.date, { month: 'short', day: 'numeric' })} qualifier` },
+    ...(season.extraStats || []),
   ].filter(Boolean);
+  const pastComps = competitions.filter((c) => daysUntil(c.date) < 0);
+  const mentoring = season.mentoring || [];
 
   const leads = team.filter((m) => m.group === 'leadership');
   const members = team.filter((m) => m.group !== 'leadership');
@@ -244,6 +253,20 @@ const SeasonView10195 = ({ season, excludePhoto }) => {
               )}
             </div>
             <div className="sv-overview-side-10195">
+              {season.summary && (
+                <section>
+                  <h4 className="sv-subhead-10195">The season</h4>
+                  <p className="sv-summary-10195">{season.summary}</p>
+                </section>
+              )}
+              {season.highlights?.length > 0 && (
+                <section>
+                  <h4 className="sv-subhead-10195">Highlights</h4>
+                  <ul className="sv-highlights-10195">
+                    {season.highlights.map((h) => <li key={h}>{h}</li>)}
+                  </ul>
+                </section>
+              )}
               {nextComp && (
                 <section>
                   <h4 className="sv-subhead-10195">Coming up</h4>
@@ -267,8 +290,11 @@ const SeasonView10195 = ({ season, excludePhoto }) => {
                   </p>
                 </section>
               )}
-              {!nextComp && awards.length === 0 && !(robot.showCad && heroPhoto) && (
-                <p className="sv-muted-10195">More from this season coming soon.</p>
+              {pastComps.length > 0 && !nextComp && (
+                <section>
+                  <h4 className="sv-subhead-10195">Results</h4>
+                  <CompetitionList competitions={pastComps} />
+                </section>
               )}
             </div>
           </div>
@@ -285,22 +311,18 @@ const SeasonView10195 = ({ season, excludePhoto }) => {
 
         {tab === 'ROBOT' && (
           <>
-            {robot.showCad && (
-              <>
-                {robot.name && <h4 className="robot-name-10195">{robot.name}</h4>}
-                {robot.description && <p className="robot-desc-10195">{robot.description}</p>}
-                <CadViewer10195 {...robot} />
-                {robot.subsystems?.length > 0 && (
-                  <div className="subsystem-grid-10195">
-                    {robot.subsystems.map((s) => (
-                      <div key={s.name} className="subsystem-card-10195">
-                        <h4>{s.name}</h4>
-                        <p>{s.description}</p>
-                      </div>
-                    ))}
+            {!robot.custom && robot.name && <h4 className="robot-name-10195">{robot.name}</h4>}
+            {!robot.custom && robot.description && <p className="robot-desc-10195">{robot.description}</p>}
+            {robot.showCad && <CadViewer10195 {...robot} />}
+            {!robot.custom && robot.subsystems?.length > 0 && (
+              <div className="sv-cards-10195">
+                {robot.subsystems.map((s) => (
+                  <div key={s.name} className="sv-card-10195">
+                    <h4>{s.name}</h4>
+                    <p>{s.description}</p>
                   </div>
-                )}
-              </>
+                ))}
+              </div>
             )}
             {robotPhotos.length > 0 && !robot.custom && (
               <div className="sv-gallery-10195">
@@ -320,7 +342,25 @@ const SeasonView10195 = ({ season, excludePhoto }) => {
           </>
         )}
 
-        {tab === 'OUTREACH' && <OutreachAccordion10195 events={outreach} />}
+        {tab === 'OUTREACH' && (
+          <>
+            {mentoring.length > 0 && (
+              <section className="sv-mentoring-10195">
+                <h4 className="sv-subhead-10195">Teams we mentored</h4>
+                <div className="sv-cards-10195 is-tight">
+                  {mentoring.map((m) => (
+                    <div key={m.number} className="sv-card-10195">
+                      <h4>{m.program} {m.number} · {m.name}</h4>
+                      {m.focus && <p>{m.focus}</p>}
+                    </div>
+                  ))}
+                </div>
+                <h4 className="sv-subhead-10195 is-spaced">Outreach events</h4>
+              </section>
+            )}
+            <OutreachAccordion10195 events={outreach} />
+          </>
+        )}
 
         {tab === 'COMPETITIONS' && <CompetitionList competitions={competitions} />}
 
