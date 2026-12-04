@@ -18,6 +18,26 @@ const Photo = ({ src, caption, contain, natural }) => (
   </figure>
 );
 
+const RobotCards = ({ items }) => (
+  <div className="sv-cards-10195 is-robot">
+    {items.map((s) => (
+      <div key={s.name} className="sv-card-10195">
+        {s.media?.img && <img className="sv-card-media-10195" src={s.media.img} alt={s.name} loading="lazy" />}
+        {s.media?.video && (
+          <video className="sv-card-media-10195" src={s.media.video} autoPlay muted loop playsInline />
+        )}
+        <h4>{s.name}</h4>
+        <p>{s.description}</p>
+        {s.link && (
+          <a className="sv-card-link-10195" href={s.link} target="_blank" rel="noopener noreferrer">
+            Watch the video →
+          </a>
+        )}
+      </div>
+    ))}
+  </div>
+);
+
 const PhotoSlot = ({ label }) => (
   <div className="sv-photo-slot-10195">
     <span className="sv-slot-mark-10195" aria-hidden="true">10195</span>
@@ -315,14 +335,16 @@ const SeasonView10195 = ({ season, excludePhoto }) => {
             {!robot.custom && robot.description && <p className="robot-desc-10195">{robot.description}</p>}
             {robot.showCad && <CadViewer10195 {...robot} />}
             {!robot.custom && robot.subsystems?.length > 0 && (
-              <div className="sv-cards-10195">
-                {robot.subsystems.map((s) => (
-                  <div key={s.name} className="sv-card-10195">
-                    <h4>{s.name}</h4>
-                    <p>{s.description}</p>
-                  </div>
-                ))}
-              </div>
+              <>
+                {robot.programming?.length > 0 && <h4 className="sv-subhead-10195 is-spaced">Mechanical</h4>}
+                <RobotCards items={robot.subsystems} />
+              </>
+            )}
+            {!robot.custom && robot.programming?.length > 0 && (
+              <>
+                <h4 className="sv-subhead-10195 is-spaced">Programming</h4>
+                <RobotCards items={robot.programming} />
+              </>
             )}
             {robotPhotos.length > 0 && !robot.custom && (
               <div className="sv-gallery-10195">

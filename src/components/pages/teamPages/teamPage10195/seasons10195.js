@@ -7,7 +7,8 @@
  *
  *  Each season can have any of these; anything left out is just hidden:
  *    teamPhoto, teamPhotoCaption, logo
- *    robot: { name, description, photos: [{ src, caption }], onshapeUrl, modelFile, image, subsystems, custom }
+ *    robot: { name, description, photos: [{ src, caption }], onshapeUrl, modelFile, image, subsystems, programming, custom }
+ *      subsystems/programming items: { name, description, media?: { img | video }, link? }
  *    awards: [['Event', 'Award']]
  *    competitions: [{ title, date: 'YYYY-MM-DD', location, result }]
  *    team: [{ name, roles: [], group: 'leadership' | 'member', rookie }]
@@ -21,7 +22,6 @@
  */
 import * as biobuzz from './SEASON2627_10195/seasonData10195';
 import { events as decodeOutreach } from './DECODE10195/Outreach10195';
-import SOAR10195 from './INTOTHEDEEP10195/SOAR10195';
 
 /* Photos from the team Media drive live in /public/assets/FTC10195/gallery/ */
 const G = '/assets/FTC10195/gallery/';
@@ -144,11 +144,24 @@ const seasons = [
     teamPhotoCaption: 'The 2024–25 Night Owls at the NC State Championship',
     robot: {
       name: 'SOAR',
+      description:
+        'SOAR scored samples in the high basket and specimens on the high chamber with one arm that does both intaking and scoring. Camera vision let it find and grab samples in the submersible on its own, and a grappling-hook climb finished the match with a level 2 ascent.',
+      subsystems: [
+        { name: 'Arm + claw', media: { img: '/assets/FTC10195/Arm1.jpg' }, description: 'A belt-driven aluminum arm on two servos rotates past 180° to pick up in front and score behind. A linkage-driven extendo reaches into the submersible, and a light 3D-printed claw with two degrees of freedom grabs samples in any orientation.' },
+        { name: 'Vertical slides', media: { video: '/assets/FTC10195/SlidesVideo.mp4' }, description: 'Dual SAR 230 slides on two 435 RPM motors with UHMWPE cord. They lift the whole arm, so the same arm that intakes also reaches the high basket and high chamber.' },
+        { name: 'Grappling-hook climb', media: { video: '/assets/FTC10195/ClimbVideo.mp4' }, description: 'Our slide climb kept jamming, until a teammate asked "what if our robot became batman?" Two servos hook onto the bar and two 89 RPM motors reel the robot up: a level 2 ascent in about 5–6 seconds.' },
+        { name: 'Defense lock', media: { img: '/assets/FTC10195/Defense1.png' }, description: 'After States we added PID position locking and a servo "foot" that presses a brake pad into the floor, so other robots can’t push us off a scoring spot.' },
+      ],
+      programming: [
+        { name: 'Camera vision', media: { img: '/assets/FTC10195/Camera1.png' }, description: 'A webcam finds samples with color blob detection, picks the one closest to center, drives to it with a PID controller, and turns the claw to match the sample’s angle.' },
+        { name: 'Six-sample auto · 96 pts', media: { img: '/assets/FTC10195/Auto1.png' }, link: 'https://www.youtube.com/shorts/R2aEgA65bRc', description: 'Before the match, the driver picks two submersible samples with the gamepad for the robot to grab in cycles 5 and 6. #1 OPR in NC, 98th percentile worldwide.' },
+        { name: 'Five-specimen auto · 103 pts', link: 'https://www.youtube.com/watch?v=b8_jd_vLNhU', description: 'We switched from pushing samples to carrying them to the human player with the arm, which got us from four specimens to five with time left to park.' },
+        { name: 'TeleOp · 14 samples + climb', link: 'https://www.youtube.com/watch?v=AqtvNAsqsFQ', description: 'Camera vision and an extended-arm basket score took our best TeleOp from 8 samples to 14: 223 points with auto. On the specimen side, 8 specimens + 1 sample + climb scores 206.' },
+      ],
       photos: [
         { src: '/assets/FTC10195/SOAR.png', caption: 'SOAR, our INTO THE DEEP robot', contain: true },
         { src: '/assets/Blog/10195/CPE4.JPG', caption: 'SOAR on the field at the Carolina Premier Event' },
       ],
-      custom: SOAR10195,
     },
     gallery: [
       { title: 'Carolina Premier Event', photos: ['cpe-members', 'cpe-dinner'].map(ph) },

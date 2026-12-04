@@ -887,6 +887,37 @@
   font-size: 13px;
   line-height: 1.6;
 }
+.sv-cards-10195.is-robot {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
+}
+.sv-subhead-10195 + .sv-cards-10195 {
+  margin-top: 0;
+}
+.sv-card-media-10195 {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: static;
+  z-index: auto;
+  filter: none;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  background: #000;
+}
+.sv-10195 .sv-card-link-10195 {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--o);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sv-10195 .sv-card-link-10195:hover {
+  text-decoration: underline;
+}
 
 /* ── Photos tab ── */
 .gal-album-10195 + .gal-album-10195 {
