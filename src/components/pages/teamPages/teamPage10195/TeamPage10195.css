@@ -13,7 +13,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover; /* Fills screen while preserving aspect ratio */
-  filter: blur(8px) brightness(0.5); /* Slight blur + darken */
+  object-position: center 60%; /* portrait clip: keep the field in frame */
+  filter: blur(8px) grayscale(0.3) brightness(0.55);
+  transform: scale(1.05); /* hide the soft edges the blur leaves */
 }
 
 .overlay-10195 {
@@ -22,8 +24,8 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.2); /* Optional tint */
-  
+  /* light tint; the panels carry the contrast */
+  background: rgba(5, 8, 14, 0.35);
 }
 .team-container-10195 {
   background: rgba(22, 22, 22, 0.6); /* dark and transparent */
