@@ -1111,3 +1111,194 @@
 .sv-cards-10195.is-tight p {
   font-size: 12.5px;
 }
+
+/* ── Impact charts (ImpactCharts10195.jsx) ── */
+.ic-intro-10195 {
+  margin: 0 0 20px;
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 70ch;
+}
+.ic-grid-10195 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 14px;
+}
+.ic-card-10195 {
+  margin: 0;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px 20px 20px;
+  position: relative;
+}
+.ic-card-10195.is-wide {
+  grid-column: 1 / -1;
+}
+.ic-card-10195.is-wide .ic-bars-10195 li {
+  grid-template-columns: minmax(150px, 24%) 1fr auto;
+}
+.ic-title-10195 {
+  font-size: 14.5px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+.ic-donut-wrap-10195 {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.ic-donut-10195 {
+  width: 190px;
+  height: 190px;
+  flex: none;
+}
+.ic-seg-10195 {
+  stroke: #10141c;
+  stroke-width: 2;
+  cursor: pointer;
+  transition: opacity 0.15s, d 0.15s;
+}
+.ic-donut-value-10195 {
+  fill: var(--ink);
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ic-donut-label-10195 {
+  fill: var(--muted);
+  font-size: 10.5px;
+}
+.ic-legend-10195 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-width: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ic-legend-10195 li {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: default;
+}
+.ic-legend-10195 li.is-active {
+  background: rgba(255, 255, 255, 0.06);
+}
+.ic-swatch-10195 {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.ic-legend-name-10195 {
+  color: var(--muted);
+  font-size: 13px;
+}
+.ic-legend-10195 b {
+  font-variant-numeric: tabular-nums;
+}
+.ic-bars-10195 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ic-bars-10195 li {
+  display: grid;
+  grid-template-columns: minmax(120px, 38%) 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  transition: opacity 0.15s;
+}
+.ic-bars-10195 li.is-dim {
+  opacity: 0.45;
+}
+.ic-bar-label-10195 {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.3;
+}
+.ic-bars-10195 li.is-active .ic-bar-label-10195 {
+  color: var(--ink);
+}
+.ic-bar-track-10195 {
+  position: relative;
+  height: 14px;
+  border-left: 1px solid var(--line);
+}
+.ic-bar-10195 {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+}
+.ic-tip-10195 {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  white-space: nowrap;
+  background: #1b212c;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 2;
+}
+.ic-bar-value-10195 {
+  min-width: 52px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ic-note-10195,
+.ic-source-10195 {
+  margin: 14px 0 0;
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.ic-sr-10195 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Robot videos ── */
+.sv-videos-10195 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+}
+.sv-video-10195 {
+  margin: 0;
+}
+.sv-video-10195 video {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: static;
+  z-index: auto;
+  filter: none;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #000;
+}
+.sv-video-10195 figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}

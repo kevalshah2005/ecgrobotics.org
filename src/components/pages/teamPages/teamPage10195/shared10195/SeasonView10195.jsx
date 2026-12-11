@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './Shared10195.css';
 import OutreachAccordion10195, { parseDate10195, formatDate10195 } from './OutreachAccordion10195';
 import CadViewer10195 from './CadViewer10195';
+import ImpactCharts10195 from './ImpactCharts10195';
 
 const today = () => {
   const t = new Date();
@@ -172,11 +173,14 @@ const SeasonView10195 = ({ season, excludePhoto }) => {
   const competitions = season.competitions || [];
   const robot = season.robot || {};
   const robotPhotos = robot.photos || [];
+  const robotVideos = robot.videos || [];
+  const earlierPhotos = robot.earlierPhotos || [];
   const gallery = season.gallery || [];
   const photoCount = gallery.reduce((n, a) => n + a.photos.length, 0);
 
   const tabs = [
     { key: 'OVERVIEW', label: 'Overview', show: true },
+    { key: 'IMPACT', label: 'Impact', show: !!season.impact },
     { key: 'TEAM', label: `Team (${team.length})`, show: team.length > 0 },
     { key: 'ROBOT', label: 'Robot', show: !!(robot.custom || robot.showCad || robot.description || robotPhotos.length > 1) },
     { key: 'OUTREACH', label: `Outreach (${outreach.length})`, show: outreach.length > 0 },
@@ -320,6 +324,8 @@ const SeasonView10195 = ({ season, excludePhoto }) => {
           </div>
         )}
 
+        {tab === 'IMPACT' && <ImpactCharts10195 impact={season.impact} outreach={outreach} />}
+
         {tab === 'TEAM' && (
           <>
             {leads.length > 0 && <h4 className="sv-subhead-10195">Leadership</h4>}
@@ -346,10 +352,34 @@ const SeasonView10195 = ({ season, excludePhoto }) => {
                 <RobotCards items={robot.programming} />
               </>
             )}
+            {robotVideos.length > 0 && (
+              <>
+                <h4 className="sv-subhead-10195 is-spaced">{robot.videosTitle || 'Videos'}</h4>
+                <div className="sv-videos-10195">
+                  {robotVideos.map((v) => (
+                    <figure key={v.src} className="sv-video-10195">
+                      <video src={v.src} poster={v.poster} controls muted playsInline preload="none" />
+                      {v.caption && <figcaption>{v.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              </>
+            )}
             {robotPhotos.length > 0 && !robot.custom && (
-              <div className="sv-gallery-10195">
-                {robotPhotos.map((p) => <Photo key={p.src} {...p} />)}
-              </div>
+              <>
+                {robot.photosTitle && <h4 className="sv-subhead-10195 is-spaced">{robot.photosTitle}</h4>}
+                <div className="sv-gallery-10195">
+                  {robotPhotos.map((p) => <Photo key={p.src} {...p} />)}
+                </div>
+              </>
+            )}
+            {earlierPhotos.length > 0 && (
+              <>
+                <h4 className="sv-subhead-10195 is-spaced">{robot.earlierTitle || 'Earlier versions'}</h4>
+                <div className="sv-gallery-10195">
+                  {earlierPhotos.map((p) => <Photo key={p.src} {...p} />)}
+                </div>
+              </>
             )}
             {robot.custom && (
               <>
