@@ -77,8 +77,32 @@ const seasons = [
     ],
     extraStats: [
       { value: '30,557', label: 'People reached' },
-      { value: '195', label: 'Outreach hours' },
+      { value: '969', label: 'Outreach hours' },
+      { value: '1,317', label: 'Total volunteer hours' },
     ],
+    /* Impact tab charts. Numbers come from the notebook's Volunteering Hours table
+       (team totals row) and the Outreach page's "Actual People Outreached" table. */
+    impact: {
+      intro:
+        'Every hour here is a member-hour: when five of us spend two hours at the Children’s Museum, that counts as ten. Altogether, the team logged 1,317 volunteer hours this season, 969 of them at outreach events, and reached 30,557 people.',
+      hours: [
+        { label: 'Outreach', value: 969 },
+        { label: 'Mentoring teams', value: 293.5 },
+        { label: 'ECG Robotics events', value: 44 },
+        { label: 'FIRST events', value: 10.5 },
+      ],
+      people: [
+        { label: 'Community festivals', value: 25000 },
+        { label: 'STEM fairs & expos', value: 2670 },
+        { label: 'Children’s Museum (16 visits)', value: 2400 },
+        { label: 'Camps & library programs', value: 227 },
+        { label: 'ECG events & fundraisers', value: 200 },
+        { label: 'Kickoff workshops', value: 60 },
+      ],
+      peopleNote:
+        'Festivals: Korean Festival (10,000), Festival D’Avion (7,500), Greek Festival (4,000), Indian Food Festival (3,000), IAT India Fest (500). STEM fairs: STEAM Expo, Honda STEM Fair, General Greene STEM Fair.',
+      source: 'Source: Night Owls 2025–26 engineering notebook.',
+    },
     competitions: [
       { title: 'Robot in 5 Weeks', date: '2025-10-11', result: '2nd place · top-four exhibition match' },
       { title: 'Elon Scrimmage', date: '2026-01-03', location: 'Elon, NC', result: '14th · led to our V2 redesign' },
@@ -107,9 +131,22 @@ const seasons = [
         { name: 'Autonomous', description: 'Pedro Pathing with localization. V1 ran a far-zone auto; V2 runs a 12-ball autonomous.' },
         { name: 'V2 redesign', description: 'Lighter and smaller, with a CNC-cut drivetrain. Sorting stays out of the way of intake and outtake.' },
       ],
+      videosTitle: 'Final robot (V2) in action',
+      videos: [
+        { src: '/assets/FTC10195/DecodeV2Sorting.mp4', poster: '/assets/FTC10195/DecodeV2Sorting.jpg', caption: 'V2 close-up: sorting balls by color as they come in' },
+        { src: '/assets/FTC10195/DecodeV2CameraVision.mp4', poster: '/assets/FTC10195/DecodeV2CameraVision.jpg', caption: 'Camera vision: V2 finds a ball and drives to it on its own' },
+        { src: '/assets/FTC10195/DecodeV2Practice1.mp4', poster: '/assets/FTC10195/DecodeV2Practice1.jpg', caption: 'Practice runs before the Pinnacle qualifier (Jan 30)' },
+        { src: '/assets/FTC10195/DecodeV2Practice2.mp4', poster: '/assets/FTC10195/DecodeV2Practice2.jpg', caption: 'Intaking and shooting on the practice field (Jan 27)' },
+      ],
+      photosTitle: 'Final robot (V2)',
       photos: [
-        { src: G + 'states-robot-field.jpg', caption: 'Our DECODE robot on the field at the NC State Championship' },
-        { src: G + 'qual-robot.jpg', caption: 'Competing at a qualifier' },
+        { src: G + 'states-robot-field.jpg', caption: 'V2 on the field at the NC State Championship' },
+        { src: G + 'qual-robot.jpg', caption: 'V2 lined up for a match at a qualifier' },
+        { src: G + 'states-match.jpg', caption: 'Mid-match at States' },
+      ],
+      earlierTitle: 'Earlier versions',
+      earlierPhotos: [
+        { src: G + 'scrimmage-robot.jpg', caption: 'V1 at the Elon scrimmage, before the rebuild' },
         { src: G + 'r5w-robot-front.jpg', caption: 'The Robot in 5 Weeks build' },
         { src: '/assets/Blog/ECGR/RI5W10195Bot.webp', caption: 'Showing off the robot at Robot in 5 Weeks' },
       ],
