@@ -121,12 +121,18 @@ const TeamPage10195 = () => {
               type="button"
               className={`season-pick-10195${s.id === active.id ? ' is-active' : ''}`}
               aria-pressed={s.id === active.id}
+              aria-label={`${s.name} season, ${s.years}`}
+              title={`${s.name} · ${s.years}`}
               onClick={() => setActiveId(s.id)}
             >
-              <span className="season-pick-inner-10195">
-                <small>{s.years}</small>
-                <b>{s.name}</b>
-              </span>
+              {s.logo ? (
+                <img src={s.logo} alt="" className="season-pick-logo-10195" />
+              ) : (
+                <span className="season-pick-inner-10195">
+                  <small>{s.years}</small>
+                  <b>{s.name}</b>
+                </span>
+              )}
             </button>
           ))}
         </nav>

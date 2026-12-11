@@ -107,7 +107,7 @@
 }
 .owls-logo-10195 {
   display: block;
-  width: clamp(280px, 46vw, 520px);
+  width: clamp(200px, 28vw, 340px);
   height: auto;
   filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.55));
 }
@@ -243,7 +243,38 @@
   padding: 0;
   border-radius: 8px;
   min-width: 150px;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+/* Logo tabs: the whole tab is the season logo. */
+.season-pick-10195:has(.season-pick-logo-10195) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  height: 150px;
+}
+.season-pick-logo-10195 {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  opacity: 0.5;
+  filter: grayscale(0.6);
+  transition: opacity 0.15s, filter 0.15s, transform 0.15s;
+}
+.season-pick-10195:hover .season-pick-logo-10195 {
+  opacity: 0.85;
+  filter: none;
+}
+.owls-10195 .season-pick-10195.is-active:has(.season-pick-logo-10195) {
+  background: var(--o-dim);
+  border-color: var(--o);
+  box-shadow: 0 0 0 1px var(--o), 0 8px 24px rgba(238, 116, 32, 0.18);
+}
+.season-pick-10195.is-active .season-pick-logo-10195 {
+  opacity: 1;
+  filter: none;
+  transform: scale(1.04);
 }
 .season-pick-inner-10195 {
   display: flex;

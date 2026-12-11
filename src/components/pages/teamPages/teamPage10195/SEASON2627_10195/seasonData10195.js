@@ -18,7 +18,7 @@ export const season = {
   seasonPhotoCaption: 'Night Owls at the Greensboro Greek Festival, September 2026',
   // Optional: drop a season logo in /public/assets/FTC10195/ and put the path here,
   // e.g. '/assets/FTC10195/BiobuzzLogo.webp'. Leave null to show a text tile.
-  logo: null,
+  logo: '/assets/FTC10195/BiobuzzLogo.png', // official FIRST BIOBUZZ logo (firstinspires.org season brand downloads)
 };
 
 /*
